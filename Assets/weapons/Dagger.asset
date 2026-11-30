@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f05aab92eb78b214591fd7bb34ecd75c, type: 3}
+  m_Name: Dagger
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  weaponName: BaseDagger
+  description: 
+  weaponType: 0
+  weaponClass: 0
+  weaponModel: {fileID: 4651661177480882277, guid: 1c45721d00eaab549acff6fd0134bee3, type: 3}
+  animationType: 1
+  damage: 15
+  attackRate: 0.11
+  range: 1
+  weaponPrefab: {fileID: 6190524493390365347, guid: c33f5eaa2a4322e4b8ab2898329b7a9d, type: 3}
+  projectilePrefab: {fileID: 6190524493390365347, guid: c33f5eaa2a4322e4b8ab2898329b7a9d, type: 3}
+  projectileSpeed: 30
+  magazineSize: 30
+  reloadTime: 2
+  muzzleTransform: {fileID: 0}
+  swingRadius: 1.5
+  swingAngle: 90

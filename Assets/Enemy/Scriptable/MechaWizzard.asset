@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cf13f98e2e61fb4c868692f827985f8, type: 3}
+  m_Name: MechaWizzard
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyScriptable
+  enemyName: Mecha Wizzard
+  isCivilian: 0
+  isRanged: 1
+  maxHealth: 15
+  damage: 10
+  moveSpeed: 0
+  attackRange: 25
+  attackRate: 8
+  projectilePrefab: {fileID: 4223175774562701272, guid: 239e3864d3840494bb32666e1a11df29, type: 3}
+  experienceReward: 0
+  goldReward: 0
+  points: 0
+  enemyPrefab: {fileID: 0}
+  enemyMaterial: {fileID: 0}

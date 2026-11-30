@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f05aab92eb78b214591fd7bb34ecd75c, type: 3}
+  m_Name: Throwing Dagger
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  weaponName: TestThrowingDagger
+  description: 
+  weaponType: 1
+  weaponClass: 0
+  weaponModel: {fileID: 7953547700023167865, guid: d8ee1a03b085d9b47bd5656e9d22aea7, type: 3}
+  damage: 15
+  attackRate: 3
+  range: 2
+  weaponPrefab: {fileID: 7953547700023167865, guid: d8ee1a03b085d9b47bd5656e9d22aea7, type: 3}
+  projectilePrefab: {fileID: 7505727081430947935, guid: b06ee35ea64d1004eb698e68091e0d59, type: 3}
+  projectileSpeed: 30
+  magazineSize: 30
+  reloadTime: 2
+  muzzleTransform: {fileID: 0}
+  swingRadius: 0
+  swingAngle: 0

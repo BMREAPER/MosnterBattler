@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cf13f98e2e61fb4c868692f827985f8, type: 3}
+  m_Name: EnemyScriptable 1
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyScriptable
+  enemyName: Test
+  isCivilian: 0
+  isRanged: 1
+  maxHealth: 100
+  damage: 10
+  moveSpeed: 5
+  attackRange: 5
+  attackRate: 2
+  projectilePrefab: {fileID: 2612115125318839345, guid: fab4365c6c7ddb948a3460a46dd40622, type: 3}
+  experienceReward: 0
+  goldReward: 0
+  points: 0
+  enemyPrefab: {fileID: 6190524493390365347, guid: c33f5eaa2a4322e4b8ab2898329b7a9d, type: 3}
+  enemyMaterial: {fileID: 10756, guid: 0000000000000000e000000000000000, type: 0}
