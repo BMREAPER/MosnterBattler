@@ -85,7 +85,7 @@ public class Player : MonoBehaviour, Idamage
     private float currentStamina;
     private float moveSpeed = 5f;
 
-    private CharacterController controller;
+    [SerializeField] CharacterController controller;
     private Vector3 velocity;
 
     [SerializeField] private Transform testTarget;
@@ -93,10 +93,7 @@ public class Player : MonoBehaviour, Idamage
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        rigDebug();
-
-        controller = GetComponent<CharacterController>();
-
+       
         currentHealth = maxHealth;
         currentStamina = maxStamina;
         moveSpeed = maxSpeed;
@@ -109,6 +106,7 @@ public class Player : MonoBehaviour, Idamage
 
         interactable.intitialize(this, playerCamera.transform);
         //TestRightHandIK();
+        rigDebug();
     }
 
     void TestRightHandIK()
@@ -225,7 +223,7 @@ public class Player : MonoBehaviour, Idamage
         UpdateAmmoUI();
         UpdateScore();
         //UpdateAim();
-        UpdateBodyAim();
+        //UpdateBodyAim();
         updateCrosshair();
         attackTimer -= Time.deltaTime;
 
@@ -237,26 +235,22 @@ public class Player : MonoBehaviour, Idamage
     }
 
 
-  /*  void LateUpdate()
+    void LateUpdate()
     {
-        // Follow the equipped weapon's right-hand grip
-        if (currentRightGrip != null && rightHandIKTarget != null)
+        if(currentWeaponModel == null)
         {
-            rightHandIKTarget.SetPositionAndRotation(
-                currentRightGrip.position,
-                currentRightGrip.rotation
-            );
+            DisableWeaponIK();
         }
-
-        // Follow the equipped weapon's left-hand grip
-        if (currentLeftGrip != null && leftHandIKTarget != null)
+        else
         {
-            leftHandIKTarget.SetPositionAndRotation(
-                currentLeftGrip.position,
-                currentLeftGrip.rotation
-            );
+            rightHandIK.data.target.position = currentRightGrip.position;
+              rightHandIK.data.target.rotation = currentRightGrip.rotation;
+    
+                leftHandIK.data.target.position = currentLeftGrip.position;
+                leftHandIK.data.target.rotation = currentLeftGrip.rotation;
         }
-    }*/
+   
+    }
 
 
     void Move()
@@ -543,15 +537,40 @@ public class Player : MonoBehaviour, Idamage
         currentRightGrip = grip.rightHandGrip;
         currentLeftGrip = grip.leftHandGrip;
 
-        // Enable IK if the corresponding grip exists
-        if (rightHandIK != null)
+        // Right hand
+        if (rightHandIK != null && grip.rightHandGrip != null)
         {
-            rightHandIK.weight = currentRightGrip != null ? 1f : 0f;
+            var rightData = rightHandIK.data;
+
+            if (rightHandIK != null)
+                rightHandIK.weight = 1f;
+
+         
+
+            rightData.target.position = grip.rightHandGrip.position;
+            rightData.hint = grip.rightElbowHint;
+
+            rightHandIK.data = rightData;
+            rightHandIK.weight = 1f;
+
+            Debug.Log("Right Target Assigned: " + rightHandIK.data.target);
+            Debug.Log("Right Hint Assigned: " + rightHandIK.data.hint);
         }
 
-        if (leftHandIK != null)
+        // Left hand
+        if (leftHandIK != null && grip.leftHandGrip != null)
         {
-            leftHandIK.weight = currentLeftGrip != null ? 1f : 0f;
+            var leftData = leftHandIK.data;
+
+            leftData.target.position = grip.leftHandGrip.position;
+            leftData.hint = grip.leftElbowHint;
+            if (leftHandIK != null)
+                leftHandIK.weight = 1f;
+            leftHandIK.data = leftData;
+            leftHandIK.weight = 1f;
+
+            Debug.Log("Left Target Assigned: " + leftHandIK.data.target);
+            Debug.Log("Left Hint Assigned: " + leftHandIK.data.hint);
         }
 
         // Get muzzle

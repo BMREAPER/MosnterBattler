@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class Interactable : MonoBehaviour
 {
-    Transform cameraPos;
+    public Transform cameraPos;
     public int aimDistance = 10;
 
     [Tooltip("Exclude the Player layer so the ray doesn't hit your own body.")]
