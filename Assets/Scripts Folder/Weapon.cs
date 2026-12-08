@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Animations.Rigging;
 using UnityEngine.Rendering;
 
 public enum WeaponType
@@ -49,6 +50,7 @@ public class Weapon : ScriptableObject
     public Vector3 holdPositionOffset = Vector3.zero;
     public Vector3 holdRotationOffset = Vector3.zero;
     
+   
 
     [Header("Audio")]
     public float audioVolume = 1f;

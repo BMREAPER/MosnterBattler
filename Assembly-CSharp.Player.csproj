@@ -64,6 +64,7 @@
     <Compile Include="Assets\Scripts Folder\Enemy\WaveManager.cs" />
     <Compile Include="Assets\Scripts Folder\Enemy\EnemyScriptable.cs" />
     <Compile Include="Assets\Scripts Folder\Player\AmmoBox.cs" />
+    <Compile Include="Assets\Scripts Folder\Player\WeaponHolder.cs" />
     <Compile Include="Assets\Purchased Assets\Low Poly Guns\Scripts\GunsMenu.cs" />
     <Compile Include="Assets\Scripts Folder\Enemy\EnemyAI.cs" />
     <Compile Include="Assets\Scripts Folder\Player\AudioManager.cs" />
@@ -971,9 +972,9 @@
       <Project>{A2826820-A7C2-8AC2-3A20-49DF48E80871}</Project>
       <Name>Unity.UnifiedRayTracing.Runtime.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.Player.csproj">
-      <Project>{B314F683-ED3E-1762-0528-3D4378766018}</Project>
-      <Name>Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.Player</Name>
+    <ProjectReference Include="Unity.Animation.Rigging.Player.csproj">
+      <Project>{2ED1522B-E41F-F0A8-D2FE-E5FC8FDFAA96}</Project>
+      <Name>Unity.Animation.Rigging.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.Player.csproj">
       <Project>{F8737159-CC9C-07C2-F22C-55F0F1ADC3EE}</Project>
@@ -982,6 +983,10 @@
     <ProjectReference Include="Unity.VisualScripting.Flow.Player.csproj">
       <Project>{F54A7853-378E-E791-D22C-32987D673CED}</Project>
       <Name>Unity.VisualScripting.Flow.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.Player.csproj">
+      <Project>{B314F683-ED3E-1762-0528-3D4378766018}</Project>
+      <Name>Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Collections.Player.csproj">
       <Project>{87CCF6AC-71CD-0BDF-9538-4D2E426F967C}</Project>

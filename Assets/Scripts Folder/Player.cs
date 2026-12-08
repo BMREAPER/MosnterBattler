@@ -1,11 +1,23 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.InputSystem;
 using TMPro;
+using UnityEngine;
+using UnityEngine.Animations.Rigging;
+using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour, Idamage
 {
+    [Header("IK Components")]
+    [SerializeField] private RigBuilder rigBuilder;
+    [SerializeField] private Rig rig;
+    [SerializeField] TwoBoneIKConstraint rightHandIK;
+    [SerializeField] TwoBoneIKConstraint leftHandIK;
+    [SerializeField] private Transform rightHandIKTarget;
+    [SerializeField] private Transform leftHandIKTarget;
+    private Transform currentRightGrip;
+    private Transform currentLeftGrip;
+
     [Header("Player Stats")]
     [SerializeField] float maxHealth = 100f;
     [SerializeField] float maxSpeed = 10f;
@@ -33,6 +45,8 @@ public class Player : MonoBehaviour, Idamage
     [Header("Animation")]
     [SerializeField] Animator animator;
     private Vector2 movementInput;
+  
+
 
     [Header("Audio")]
     [SerializeField] AudioSource audioSource;
@@ -74,10 +88,12 @@ public class Player : MonoBehaviour, Idamage
     private CharacterController controller;
     private Vector3 velocity;
 
+    [SerializeField] private Transform testTarget;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        rigDebug();
 
         controller = GetComponent<CharacterController>();
 
@@ -92,9 +108,115 @@ public class Player : MonoBehaviour, Idamage
         }
 
         interactable.intitialize(this, playerCamera.transform);
-       
+        //TestRightHandIK();
     }
 
+    void TestRightHandIK()
+    {
+        if (testTarget == null)
+        {
+            Debug.LogError("Test Target has not been assigned!");
+            return;
+        }
+
+        var data = rightHandIK.data;
+
+        data.target = testTarget;
+        rightHandIK.data = data;
+
+        rightHandIK.weight = 1f;
+
+        Debug.Log("Test target assigned: " + rightHandIK.data.target);
+
+        for (int i = 0; i < rigBuilder.layers.Count; i++)
+        {
+            var layer = rigBuilder.layers[i];
+
+            Debug.Log(
+                $"Layer {i}: " +
+                $"Rig = {layer.rig}, " +
+                $"Active = {layer.active}"
+            );
+        }
+
+        Debug.Log("Avatar Assigned: " + (animator.avatar != null));
+
+        if (animator.avatar != null)
+        {
+            Debug.Log("Avatar Valid: " + animator.avatar.isValid);
+            Debug.Log("Avatar Human: " + animator.avatar.isHuman);
+        }
+
+        Debug.Log("Animator Enabled: " + animator.enabled);
+    }
+
+    void rigDebug()
+    {
+        Debug.Log("=== IK DEBUG ===");
+
+        Debug.Log("Animator: " + GetComponent<Animator>());
+        Debug.Log("Rig Builder: " + rigBuilder);
+        Debug.Log("Rig Weight: " + (rig != null ? rig.weight : -1));
+
+        Debug.Log("Rig Builder Is Active: " + rigBuilder.enabled);
+
+        Debug.Log("Build Result: " + rigBuilder.Build());
+
+        Debug.Log("Rig Layers: " + rigBuilder.layers.Count);
+
+        if (rigBuilder != null)
+        {
+            Debug.Log("Rig Builder Enabled: " + rigBuilder.enabled);
+            Debug.Log("Rig Layers: " + rigBuilder.layers.Count);
+        }
+
+        if (rightHandIK != null)
+        {
+            Debug.Log("Constraint Weight: " + rightHandIK.weight);
+            Debug.Log("Root: " + rightHandIK.data.root);
+            Debug.Log("Mid: " + rightHandIK.data.mid);
+            Debug.Log("Tip: " + rightHandIK.data.tip);
+            Debug.Log("Target: " + rightHandIK.data.target);
+            Debug.Log("Hint: " + rightHandIK.data.hint);
+        }
+        Debug.Log("Animator Avatar: " + animator.avatar.name);
+        Debug.Log("Animator Root: " + animator.transform.root.name);
+
+        Debug.Log(
+            "Right Arm belongs to Animator hierarchy: " +
+            rightHandIK.data.root.IsChildOf(animator.transform)
+        );
+
+        Debug.Log("Graph Valid: " + rigBuilder.graph.IsValid());
+
+        Debug.Log("Rig Layer Active: " + rigBuilder.layers[0].active);
+
+        Debug.Log("Rig Layer Weight: " + rigBuilder.layers[0].rig.weight);
+
+        Debug.Log("Animator Enabled: " + animator.enabled);
+
+        Debug.Log("Animator Is Initialized: " + animator.isInitialized);
+
+        Debug.Log("Right IK Weight: " + rightHandIK.weight);
+
+        StartCoroutine(CheckRigAfterInitialization());
+    }
+
+    IEnumerator CheckRigAfterInitialization()
+    {
+        yield return null;
+
+        Debug.Log("=== SECOND IK CHECK ===");
+
+        Debug.Log("Animator Initialized: " + animator.isInitialized);
+        Debug.Log("Graph Valid: " + rigBuilder.graph.IsValid());
+
+        Debug.Log("Right Hand Position: " +
+            rightHandIK.data.tip.position);
+
+        Debug.Log("Target Position: " +
+            rightHandIK.data.target.position);
+    }
     // Update is called once per frame
     void Update()
     {
@@ -113,6 +235,29 @@ public class Player : MonoBehaviour, Idamage
         }
 
     }
+
+
+  /*  void LateUpdate()
+    {
+        // Follow the equipped weapon's right-hand grip
+        if (currentRightGrip != null && rightHandIKTarget != null)
+        {
+            rightHandIKTarget.SetPositionAndRotation(
+                currentRightGrip.position,
+                currentRightGrip.rotation
+            );
+        }
+
+        // Follow the equipped weapon's left-hand grip
+        if (currentLeftGrip != null && leftHandIKTarget != null)
+        {
+            leftHandIKTarget.SetPositionAndRotation(
+                currentLeftGrip.position,
+                currentLeftGrip.rotation
+            );
+        }
+    }*/
+
 
     void Move()
     {
@@ -359,58 +504,88 @@ public class Player : MonoBehaviour, Idamage
 
     }
 
+
+
     void EquipWeapon(Weapon weapon)
     {
         equipedWeapon = weapon;
+
+        // Destroy previous weapon
         if (currentWeaponModel != null)
         {
             Destroy(currentWeaponModel);
         }
 
-
+        // Instantiate weapon
         currentWeaponModel = Instantiate(
             weapon.weaponModel,
             weaponHolder
         );
 
-        if(weapon.holdPositionOffset != null && weapon.holdRotationOffset != null)
+        // Apply weapon offsets
+        currentWeaponModel.transform.localPosition =
+            weapon.holdPositionOffset;
+
+        currentWeaponModel.transform.localRotation =
+            Quaternion.Euler(weapon.holdRotationOffset);
+
+        // Get weapon grip component
+        WeaponHolder grip = currentWeaponModel.GetComponent<WeaponHolder>();
+
+        if (grip == null)
         {
-            currentWeaponModel.transform.localPosition = weapon.holdPositionOffset;
-            currentWeaponModel.transform.localRotation = Quaternion.Euler(weapon.holdRotationOffset);
+            Debug.LogError("WeaponHolder missing on " + weapon.weaponName);
+            DisableWeaponIK();
+            return;
         }
 
-        else
+        // Store weapon grip references
+        currentRightGrip = grip.rightHandGrip;
+        currentLeftGrip = grip.leftHandGrip;
+
+        // Enable IK if the corresponding grip exists
+        if (rightHandIK != null)
         {
-            currentWeaponModel.transform.localPosition = Vector3.zero;
-            currentWeaponModel.transform.localRotation = Quaternion.identity;
+            rightHandIK.weight = currentRightGrip != null ? 1f : 0f;
         }
 
+        if (leftHandIK != null)
+        {
+            leftHandIK.weight = currentLeftGrip != null ? 1f : 0f;
+        }
 
-         
-
-
+        // Get muzzle
         weaponMuzzle = currentWeaponModel.transform.Find("Muzzle");
-
-        SetAnimator(weapon);
-
 
         if (weaponMuzzle == null)
         {
-
             weaponMuzzle = currentWeaponModel.transform.Find("muzzle");
+        }
 
+        if (weaponMuzzle == null)
+        {
             Debug.LogWarning(
-                "Muzzle transform not found in weapon model: "
-                + currentWeaponModel.name
+                "Muzzle transform not found: " + currentWeaponModel.name
             );
         }
-        else
-        {
-            Debug.Log("Muzzle found: " + weaponMuzzle.name);
-        }
 
+        // Set animation
+        SetAnimator(weapon);
+
+        // Set ammunition
         MagSize = weapon.magazineSize;
     }
+
+    void DisableWeaponIK()
+    {
+        if (rightHandIK != null)
+            rightHandIK.weight = 0f;
+
+        if (leftHandIK != null)
+            leftHandIK.weight = 0f;
+    }
+
+
 
     public Weapon GetWeapon()
     {

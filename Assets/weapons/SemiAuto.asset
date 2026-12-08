@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f05aab92eb78b214591fd7bb34ecd75c, type: 3}
+  m_Name: SemiAuto
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  weaponName: SemiAR
+  description: 
+  weaponType: 1
+  weaponModel: {fileID: 6737188167930268851, guid: 486e121d84c59334ab8567825646b730, type: 3}
+  weaponDrop: {fileID: 6737188167930268851, guid: 251ec663d44ab0043ab6c1a102b94b13, type: 3}
+  animationType: 6
+  hasShootingAnim: 0
+  holdPositionOffset: {x: 2, y: -2, z: 0}
+  holdRotationOffset: {x: 0, y: 180, z: 0}
+  audioVolume: 1
+  audio: {fileID: 8300000, guid: e8d7369d453538141a8efe9e3d1f0fc0, type: 3}
+  damage: 50
+  attackRate: 0.001
+  range: 2
+  weaponPrefab: {fileID: 6737188167930268851, guid: 251ec663d44ab0043ab6c1a102b94b13, type: 3}
+  projectilePrefab: {fileID: 6978695713985290278, guid: 3a47c020ee376984a8b0207d5801c75c, type: 3}
+  projectileSpeed: 90
+  magazineSize: 30
+  currentAmmo: 16
+  reloadTime: 2
+  muzzleTransform: {fileID: 0}
+  fireMode: 0
+  ammoType: 1
+  recoil: 6
+  swingRadius: 1.5
+  swingAngle: 90

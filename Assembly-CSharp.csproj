@@ -64,6 +64,7 @@
     <Compile Include="Assets\Scripts Folder\Enemy\WaveManager.cs" />
     <Compile Include="Assets\Scripts Folder\Enemy\EnemyScriptable.cs" />
     <Compile Include="Assets\Scripts Folder\Player\AmmoBox.cs" />
+    <Compile Include="Assets\Scripts Folder\Player\WeaponHolder.cs" />
     <Compile Include="Assets\Purchased Assets\Low Poly Guns\Scripts\GunsMenu.cs" />
     <Compile Include="Assets\Scripts Folder\Enemy\EnemyAI.cs" />
     <Compile Include="Assets\Scripts Folder\Player\AudioManager.cs" />
@@ -1215,6 +1216,10 @@
       <Project>{75769F57-2A28-4DA6-C276-09F58B47C675}</Project>
       <Name>Unity.AI.Navigation.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.Animation.Rigging.Editor.csproj">
+      <Project>{3276012A-C441-2B83-A473-248AB0A8CF23}</Project>
+      <Name>Unity.Animation.Rigging.Editor</Name>
+    </ProjectReference>
     <ProjectReference Include="PPv2URPConverters.csproj">
       <Project>{F5A2D41B-B8C5-8AF5-B64E-9FF72EE63181}</Project>
       <Name>PPv2URPConverters</Name>
@@ -1255,6 +1260,10 @@
       <Project>{06F5A522-C203-C50E-48BB-1E2B8F3FF721}</Project>
       <Name>Unity.UnifiedRayTracing.Runtime</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.Animation.Rigging.csproj">
+      <Project>{FFAD55D9-F097-F657-3B27-A78B54BA82B1}</Project>
+      <Name>Unity.Animation.Rigging</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.Rider.Editor.csproj">
       <Project>{9685E3DE-0D15-C87E-4AD6-9655C41EA741}</Project>
       <Name>Unity.Rider.Editor</Name>
@@ -1262,10 +1271,6 @@
     <ProjectReference Include="Unity.AI.Navigation.Editor.ConversionSystem.csproj">
       <Project>{A2099E73-35AC-62FC-3621-0F90EF9E5388}</Project>
       <Name>Unity.AI.Navigation.Editor.ConversionSystem</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.csproj">
-      <Project>{5CBA328F-9F11-2E3A-152A-5244AA1C7150}</Project>
-      <Name>Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.csproj">
       <Project>{2E216C96-9413-CB1A-D3C3-C040936D39F6}</Project>
@@ -1282,6 +1287,10 @@
     <ProjectReference Include="Unity.TextMeshPro.Editor.csproj">
       <Project>{1FA504DC-EAAF-660B-0AC8-1A23FC7DD0CE}</Project>
       <Name>Unity.TextMeshPro.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.csproj">
+      <Project>{5CBA328F-9F11-2E3A-152A-5244AA1C7150}</Project>
+      <Name>Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.Flow.Editor.csproj">
       <Project>{1F060297-A9DF-8E57-2B91-F683BB1EFD83}</Project>
