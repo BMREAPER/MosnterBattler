@@ -49,6 +49,7 @@ public class Weapon : ScriptableObject
     public bool hasShootingAnim = false;
     public Vector3 holdPositionOffset = Vector3.zero;
     public Vector3 holdRotationOffset = Vector3.zero;
+    public Vector3 holdSize = Vector3.zero;
     
    
 

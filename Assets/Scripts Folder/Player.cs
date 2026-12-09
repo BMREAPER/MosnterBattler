@@ -17,6 +17,7 @@ public class Player : MonoBehaviour, Idamage
     [SerializeField] private Transform leftHandIKTarget;
     private Transform currentRightGrip;
     private Transform currentLeftGrip;
+    [SerializeField] private MultiAimConstraint bodyConstraint;
 
     [Header("Player Stats")]
     [SerializeField] float maxHealth = 100f;
@@ -45,7 +46,7 @@ public class Player : MonoBehaviour, Idamage
     [Header("Animation")]
     [SerializeField] Animator animator;
     private Vector2 movementInput;
-  
+
 
 
     [Header("Audio")]
@@ -93,7 +94,7 @@ public class Player : MonoBehaviour, Idamage
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-       
+
         currentHealth = maxHealth;
         currentStamina = maxStamina;
         moveSpeed = maxSpeed;
@@ -106,6 +107,8 @@ public class Player : MonoBehaviour, Idamage
 
         interactable.intitialize(this, playerCamera.transform);
         //TestRightHandIK();
+        // Get weapon grip component
+        WeaponHolder grip = currentWeaponModel.GetComponent<WeaponHolder>();
         rigDebug();
     }
 
@@ -225,31 +228,26 @@ public class Player : MonoBehaviour, Idamage
         //UpdateAim();
         //UpdateBodyAim();
         updateCrosshair();
+        UpdateBodyAimr();
         attackTimer -= Time.deltaTime;
 
         if (jumpTimer > 0f)
         {
             jumpTimer -= Time.deltaTime;
         }
+        
+       
 
     }
 
 
     void LateUpdate()
     {
-        if(currentWeaponModel == null)
-        {
-            DisableWeaponIK();
-        }
-        else
-        {
-            rightHandIK.data.target.position = currentRightGrip.position;
-              rightHandIK.data.target.rotation = currentRightGrip.rotation;
-    
-                leftHandIK.data.target.position = currentLeftGrip.position;
-                leftHandIK.data.target.rotation = currentLeftGrip.rotation;
-        }
-   
+
+      
+
+
+
     }
 
 
@@ -285,9 +283,9 @@ public class Player : MonoBehaviour, Idamage
         // Jump
         if (Keyboard.current.spaceKey.wasPressedThisFrame && jumpTimer <= 0f)
         {
-           
 
-            if(hasJumpAnim == true)
+
+            if (hasJumpAnim == true)
             {
                 animator.SetTrigger("Jump");
             }
@@ -316,10 +314,10 @@ public class Player : MonoBehaviour, Idamage
     // Implementing the Idamage interface methods
     public void takeDamage(float amountOfDamageTaken)
     {
-        if(currentHealth - amountOfDamageTaken > 0)
+        if (currentHealth - amountOfDamageTaken > 0)
         {
             currentHealth -= amountOfDamageTaken;
-           AudioManager.audioInstance.PlaySound(playerCamera.transform, aTakeDamage, 1f);
+            AudioManager.audioInstance.PlaySound(playerCamera.transform, aTakeDamage, 1f);
             Debug.Log("Player took damage: " + amountOfDamageTaken + ", Current Health: " + currentHealth);
         }
 
@@ -411,7 +409,7 @@ public class Player : MonoBehaviour, Idamage
 
     }
 
-     void SetAnimator(Weapon weapon)
+    void SetAnimator(Weapon weapon)
     {
 
         if (weapon.animationType == WeaponAnimationType.Dagger)
@@ -480,7 +478,7 @@ public class Player : MonoBehaviour, Idamage
         }
 
 
-    }   
+    }
 
 
     //Weapon Code
@@ -488,7 +486,7 @@ public class Player : MonoBehaviour, Idamage
     // Switch between primary and secondary weapons
     void switchWeapon()
     {
-     if (weapons.Count > 1)
+        if (weapons.Count > 1)
         {
             int currentIndex = weapons.IndexOf(equipedWeapon);
             int nextIndex = (currentIndex + 1) % weapons.Count;
@@ -523,58 +521,11 @@ public class Player : MonoBehaviour, Idamage
         currentWeaponModel.transform.localRotation =
             Quaternion.Euler(weapon.holdRotationOffset);
 
-        // Get weapon grip component
-        WeaponHolder grip = currentWeaponModel.GetComponent<WeaponHolder>();
+        currentWeaponModel.transform.localScale = weapon.holdSize;
 
-        if (grip == null)
-        {
-            Debug.LogError("WeaponHolder missing on " + weapon.weaponName);
-            DisableWeaponIK();
-            return;
-        }
 
-        // Store weapon grip references
-        currentRightGrip = grip.rightHandGrip;
-        currentLeftGrip = grip.leftHandGrip;
-
-        // Right hand
-        if (rightHandIK != null && grip.rightHandGrip != null)
-        {
-            var rightData = rightHandIK.data;
-
-            if (rightHandIK != null)
-                rightHandIK.weight = 1f;
-
-         
-
-            rightData.target.position = grip.rightHandGrip.position;
-            rightData.hint = grip.rightElbowHint;
-
-            rightHandIK.data = rightData;
-            rightHandIK.weight = 1f;
-
-            Debug.Log("Right Target Assigned: " + rightHandIK.data.target);
-            Debug.Log("Right Hint Assigned: " + rightHandIK.data.hint);
-        }
-
-        // Left hand
-        if (leftHandIK != null && grip.leftHandGrip != null)
-        {
-            var leftData = leftHandIK.data;
-
-            leftData.target.position = grip.leftHandGrip.position;
-            leftData.hint = grip.leftElbowHint;
-            if (leftHandIK != null)
-                leftHandIK.weight = 1f;
-            leftHandIK.data = leftData;
-            leftHandIK.weight = 1f;
-
-            Debug.Log("Left Target Assigned: " + leftHandIK.data.target);
-            Debug.Log("Left Hint Assigned: " + leftHandIK.data.hint);
-        }
-
-        // Get muzzle
-        weaponMuzzle = currentWeaponModel.transform.Find("Muzzle");
+          // Get muzzle
+          weaponMuzzle = currentWeaponModel.transform.Find("Muzzle");
 
         if (weaponMuzzle == null)
         {
@@ -591,8 +542,66 @@ public class Player : MonoBehaviour, Idamage
         // Set animation
         SetAnimator(weapon);
 
+
+        EnableWeaponIK();
+
         // Set ammunition
         MagSize = weapon.magazineSize;
+    }
+
+    void EnableWeaponIK()
+    {
+        // Get weapon grip component
+        WeaponHolder grip = currentWeaponModel.GetComponent<WeaponHolder>();
+
+        if (grip == null)
+        {
+            Debug.LogError("WeaponHolder missing on " );
+            DisableWeaponIK();
+            return;
+        }
+
+        // Store weapon grip references
+        currentRightGrip = grip.rightHandGrip;
+        currentLeftGrip = grip.leftHandGrip;
+
+        // Right hand
+        if (rightHandIK != null && grip.rightHandGrip != null)
+        {
+            var rightData = rightHandIK.data;
+
+            if (rightHandIK != null)
+                rightHandIK.weight = 1f;
+
+
+
+            rightData.target = grip.rightHandGrip;
+            rightData.target.rotation = grip.rightHandGrip.rotation;
+            rightData.hint = grip.rightElbowHint;
+
+            rightHandIK.data = rightData;
+            rightHandIK.weight = 1f;
+
+            Debug.Log("Right Target Assigned: " + rightHandIK.data.target);
+            Debug.Log("Right Hint Assigned: " + rightHandIK.data.hint);
+        }
+
+        // Left hand
+        if (leftHandIK != null && grip.leftHandGrip != null)
+        {
+            var leftData = leftHandIK.data;
+
+            leftData.target = grip.leftHandGrip;
+            leftData.target.rotation = grip.leftHandGrip.rotation;
+            leftData.hint = grip.leftElbowHint;
+            if (leftHandIK != null)
+                leftHandIK.weight = 1f;
+            leftHandIK.data = leftData;
+            leftHandIK.weight = 1f;
+
+            Debug.Log("Left Target Assigned: " + leftHandIK.data.target);
+            Debug.Log("Left Hint Assigned: " + leftHandIK.data.hint);
+        }
     }
 
     void DisableWeaponIK()
@@ -613,22 +622,22 @@ public class Player : MonoBehaviour, Idamage
 
     public void addWeapon(Weapon weapon)
     {
-       if(weapons.Count < 3)
-       {
+        if (weapons.Count < 3)
+        {
             weapons.Add(weapon);
             Debug.Log("Weapon added: " + weapon.weaponName);
-            if(equipedWeapon == null)
+            if (equipedWeapon == null)
             {
                 EquipWeapon(weapon);
             }
         }
-       else
-       {
+        else
+        {
             dropWeapon(equipedWeapon);
             weapons.Add(weapon);
-           EquipWeapon(weapon);
+            EquipWeapon(weapon);
             Debug.Log("Cannot add more than 2 weapons.");
-       }
+        }
     }
 
     void dropWeapon(Weapon weapon)
@@ -675,20 +684,20 @@ public class Player : MonoBehaviour, Idamage
     {
         if (crosshair != null)
         {
-           Ray ray = new Ray(
-          playerCamera.transform.position,
-          playerCamera.transform.forward
-            );
-            
-            if(Physics.Raycast(ray, out RaycastHit hit, aimDistance, ~aimAimableLayers))
+            Ray ray = new Ray(
+           playerCamera.transform.position,
+           playerCamera.transform.forward
+             );
+
+            if (Physics.Raycast(ray, out RaycastHit hit, aimDistance, ~aimAimableLayers))
             {
-               if(hit.collider.CompareTag("Enemy"))
-               {
+                if (hit.collider.CompareTag("Enemy"))
+                {
                     crosshair.color = Color.red;
 
                 }
-               else 
-                                   {
+                else
+                {
                     crosshair.color = Color.white;
                 }
             }
@@ -698,6 +707,31 @@ public class Player : MonoBehaviour, Idamage
             }
 
         }
+   
+
+    }
+
+    void UpdateBodyAimr()
+    {
+        if (bodyConstraint == null || aimTarget == null)
+            return;
+
+        Ray ray = playerCamera.ViewportPointToRay(
+            new Vector3(0.5f, 0.5f, 0f)
+        );
+
+        Vector3 targetPosition;
+
+        if (Physics.Raycast(ray, out RaycastHit hit, aimDistance))
+        {
+            targetPosition = hit.point;
+        }
+        else
+        {
+            targetPosition = ray.origin + ray.direction * aimDistance;
+        }
+
+        aimTarget.position = targetPosition;
     }
 
 
@@ -715,7 +749,7 @@ public class Player : MonoBehaviour, Idamage
         {
             if (equipedWeapon.weaponType == WeaponType.Ranged)
             {
-                if(equipedWeapon.animationType != WeaponAnimationType.None && equipedWeapon.hasShootingAnim)
+                if (equipedWeapon.animationType != WeaponAnimationType.None && equipedWeapon.hasShootingAnim)
                 {
                     animator.SetTrigger("Attack");
                 }
@@ -858,7 +892,7 @@ public class Player : MonoBehaviour, Idamage
 
     void reload()
     {
-      
+
         if (equipedWeapon == null)
             return;
         int ammoAvailable = 0;
@@ -936,7 +970,7 @@ public class Player : MonoBehaviour, Idamage
         }
         return ammoAvailable;
     }
-    
+
     void UpdateAmmoUI()
     {
         if (equipedWeapon == null || equipedWeapon.ammoType == AmmoType.None)
@@ -963,7 +997,8 @@ public class Player : MonoBehaviour, Idamage
         }
     }
 
-    void reduceAmmoCount(Weapon weapon, int amount) {
+    void reduceAmmoCount(Weapon weapon, int amount)
+    {
         if (weapon.weaponType == WeaponType.Ranged)
         {
             switch (weapon.ammoType)
@@ -1016,7 +1051,7 @@ public class Player : MonoBehaviour, Idamage
 
     public void maxAmmo()
     {
-        for(int i = 0; i < weapons.Count; i++)
+        for (int i = 0; i < weapons.Count; i++)
         {
             weapons[i].currentAmmo = weapons[i].magazineSize;
         }
@@ -1042,22 +1077,22 @@ public class Player : MonoBehaviour, Idamage
         currentSpeed = maxSpeed;
     }
 
- /*   void UseAbility()
-    {
-        if(abilityWeapon != null)
-        {
-           if (abilityWeapon.weaponType == WeaponType.Ranged)
+    /*   void UseAbility()
+       {
+           if(abilityWeapon != null)
            {
-                // Implement ranged ability logic
-                GameObject projectile = Instantiate(abilityWeapon.projectilePrefab, transform.position + transform.forward, Quaternion.identity);
-            }
-           else if (abilityWeapon.weaponType == WeaponType.Melee)
-           {
-                // Implement melee ability logic
+              if (abilityWeapon.weaponType == WeaponType.Ranged)
+              {
+                   // Implement ranged ability logic
+                   GameObject projectile = Instantiate(abilityWeapon.projectilePrefab, transform.position + transform.forward, Quaternion.identity);
+               }
+              else if (abilityWeapon.weaponType == WeaponType.Melee)
+              {
+                   // Implement melee ability logic
 
+              }
            }
-        }
-    }*/
+       }*/
 
     void UpdateAim()
     {
@@ -1101,7 +1136,7 @@ public class Player : MonoBehaviour, Idamage
     {
         if (Score != null)
         {
-            Score.text =  GameManager.gameInstance.GetScore().ToString();
+            Score.text = GameManager.gameInstance.GetScore().ToString();
         }
     }
 }

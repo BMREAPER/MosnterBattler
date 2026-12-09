@@ -19,8 +19,9 @@ MonoBehaviour:
   weaponDrop: {fileID: 4155818255874090104, guid: 3f2fa811603eec648a412a02e1d0094d, type: 3}
   animationType: 6
   hasShootingAnim: 0
-  holdPositionOffset: {x: 2, y: -2, z: 0}
-  holdRotationOffset: {x: 0, y: 180, z: 0}
+  holdPositionOffset: {x: -0.284, y: -0.096, z: -0.072}
+  holdRotationOffset: {x: 14.1286745, y: 67.57816, z: 2.832462}
+  holdSize: {x: 0.06, y: 0.06, z: 0.06}
   audioVolume: 1
   audio: {fileID: 8300000, guid: e8d7369d453538141a8efe9e3d1f0fc0, type: 3}
   damage: 25
@@ -30,7 +31,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 6978695713985290278, guid: 3a47c020ee376984a8b0207d5801c75c, type: 3}
   projectileSpeed: 90
   magazineSize: 30
-  currentAmmo: 19
+  currentAmmo: 0
   reloadTime: 2
   muzzleTransform: {fileID: 0}
   fireMode: 1
