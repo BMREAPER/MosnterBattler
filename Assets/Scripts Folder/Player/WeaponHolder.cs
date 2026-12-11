@@ -12,5 +12,6 @@ public class WeaponHolder : MonoBehaviour
 
     [Header("Weapon Components")]
     public Transform muzzlePoint;
+    public Camera weaponCamera;
  
 }

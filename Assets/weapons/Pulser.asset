@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f05aab92eb78b214591fd7bb34ecd75c, type: 3}
+  m_Name: Pulser
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  weaponName: Pulse
+  description: HandPulse
+  weaponType: 1
+  weaponModel: {fileID: 716676681375208924, guid: d9fa23035dd0e3c4ab38afa72ea51d57, type: 3}
+  weaponDrop: {fileID: 7232944283925040328, guid: 121ac3af15debac41b5010d99af572fe, type: 3}
+  animationType: 0
+  hasShootingAnim: 0
+  holdPositionOffset: {x: -0.06136599, y: -0.24630137, z: 0.5747372}
+  holdRotationOffset: {x: 358.07568, y: 271.03528, z: 354.98627}
+  holdSize: {x: 0.25, y: 0.25, z: 0.25}
+  weaponCamera: {fileID: 0}
+  audioVolume: 1
+  audio: {fileID: 8300000, guid: e8d7369d453538141a8efe9e3d1f0fc0, type: 3}
+  damage: 10
+  attackRate: 0.2
+  range: 2
+  weaponPrefab: {fileID: 7232944283925040328, guid: 121ac3af15debac41b5010d99af572fe, type: 3}
+  projectilePrefab: {fileID: 6978695713985290278, guid: 0b561f79ca242c6478cbb5e72793ad83, type: 3}
+  projectileSpeed: 30
+  magazineSize: 30
+  currentAmmo: 25
+  reloadTime: 2
+  muzzleTransform: {fileID: 0}
+  fireMode: 0
+  ammoType: 3
+  recoil: 1
+  swingRadius: 1.5
+  swingAngle: 90

@@ -55,7 +55,7 @@ public class Player : MonoBehaviour, Idamage
 
     [SerializeField] Camera playerCamera;
     [SerializeField] CameraController cameraController;
-
+    private Camera OrginalCamera;
 
     [Header("Aiming")]
     [SerializeField] Transform aimTarget;
@@ -66,7 +66,8 @@ public class Player : MonoBehaviour, Idamage
     [SerializeField] float aimRotationSpeed = 10f;
     [SerializeField] UnityEngine.UI.Image crosshair;
     Transform weaponMuzzle;
-
+    public bool toggleAim = false;
+    bool canADS = true;
 
     [SerializeField] Transform weaponHolder;
 
@@ -104,7 +105,7 @@ public class Player : MonoBehaviour, Idamage
             equipedWeapon = weapons[0];
             EquipWeapon(equipedWeapon);
         }
-
+        OrginalCamera = playerCamera;
         interactable.intitialize(this, playerCamera.transform);
         //TestRightHandIK();
         // Get weapon grip component
@@ -237,17 +238,33 @@ public class Player : MonoBehaviour, Idamage
         }
         
        
+        if(equipedWeapon == null)
+        {
+            DisableWeaponIK();
+        }
 
     }
 
 
     void LateUpdate()
     {
+        if (equipedWeapon == null) return;
 
-      
+        if (currentRightGrip != null && rightHandIKTarget != null)
+        {
+            rightHandIKTarget.SetPositionAndRotation(
+                currentRightGrip.position,
+                currentRightGrip.rotation
+            );
+        }
 
-
-
+        if (currentLeftGrip != null && leftHandIKTarget != null)
+        {
+            leftHandIKTarget.SetPositionAndRotation(
+                currentLeftGrip.position,
+                currentLeftGrip.rotation
+            );
+        }
     }
 
 
@@ -382,6 +399,11 @@ public class Player : MonoBehaviour, Idamage
                         attack();
                     }
                 }
+            }
+
+            if (Mouse.current.rightButton.isPressed)
+            {
+                AimDownSights();
             }
 
             if (Keyboard.current.qKey.wasPressedThisFrame)
@@ -543,7 +565,7 @@ public class Player : MonoBehaviour, Idamage
         SetAnimator(weapon);
 
 
-        EnableWeaponIK();
+        adjustWeaponIK();
 
         // Set ammunition
         MagSize = weapon.magazineSize;
@@ -551,69 +573,85 @@ public class Player : MonoBehaviour, Idamage
 
     void EnableWeaponIK()
     {
-        // Get weapon grip component
-        WeaponHolder grip = currentWeaponModel.GetComponent<WeaponHolder>();
+        WeaponHolder grip =
+            currentWeaponModel.GetComponent<WeaponHolder>();
 
         if (grip == null)
         {
-            Debug.LogError("WeaponHolder missing on " );
+            Debug.LogError("WeaponHolder missing!");
+            return;
+        }
+
+        rightHandIK.data.target = grip.rightHandGrip;
+        leftHandIK.data.target = grip.leftHandGrip;
+
+    }
+    void adjustWeaponIK()
+    {
+        if (currentWeaponModel == null) return;
+
+        WeaponHolder grip = currentWeaponModel.GetComponent<WeaponHolder>();
+        if (grip == null)
+        {
+            Debug.LogError("WeaponHolder missing on " + currentWeaponModel.name);
             DisableWeaponIK();
             return;
         }
 
-        // Store weapon grip references
+        // Cache the weapon's grip transforms for LateUpdate to follow
         currentRightGrip = grip.rightHandGrip;
         currentLeftGrip = grip.leftHandGrip;
 
-        // Right hand
-        if (rightHandIK != null && grip.rightHandGrip != null)
-        {
-            var rightData = rightHandIK.data;
-
-            if (rightHandIK != null)
-                rightHandIK.weight = 1f;
-
-
-
-            rightData.target = grip.rightHandGrip;
-            rightData.target.rotation = grip.rightHandGrip.rotation;
-            rightData.hint = grip.rightElbowHint;
-
-            rightHandIK.data = rightData;
-            rightHandIK.weight = 1f;
-
-            Debug.Log("Right Target Assigned: " + rightHandIK.data.target);
-            Debug.Log("Right Hint Assigned: " + rightHandIK.data.hint);
-        }
-
-        // Left hand
-        if (leftHandIK != null && grip.leftHandGrip != null)
-        {
-            var leftData = leftHandIK.data;
-
-            leftData.target = grip.leftHandGrip;
-            leftData.target.rotation = grip.leftHandGrip.rotation;
-            leftData.hint = grip.leftElbowHint;
-            if (leftHandIK != null)
-                leftHandIK.weight = 1f;
-            leftHandIK.data = leftData;
-            leftHandIK.weight = 1f;
-
-            Debug.Log("Left Target Assigned: " + leftHandIK.data.target);
-            Debug.Log("Left Hint Assigned: " + leftHandIK.data.hint);
-        }
+        // Enable IK weights (only enable left hand if the weapon actually has a left grip)
+        rightHandIK.weight = (currentRightGrip != null) ? 1f : 0f;
+        leftHandIK.weight = (currentLeftGrip != null) ? 1f : 0f;
     }
 
     void DisableWeaponIK()
     {
-        if (rightHandIK != null)
-            rightHandIK.weight = 0f;
-
-        if (leftHandIK != null)
-            leftHandIK.weight = 0f;
+        currentRightGrip = null;
+        currentLeftGrip = null;
+        rightHandIK.weight = 0f;
+        leftHandIK.weight = 0f;
     }
 
 
+    void AimDownSights()
+    {
+        WeaponHolder sights = currentWeaponModel.GetComponent<WeaponHolder>();
+
+        if (sights != null && sights.weaponCamera != null && canADS == true)
+        {
+            StartCoroutine(CanADS());
+            if (toggleAim == false)
+            {
+                sights.weaponCamera.gameObject.SetActive(true);
+                playerCamera = sights.weaponCamera;
+                cameraController.SetCamera(sights.weaponCamera);
+                toggleAim = true;
+            }
+            else
+            {
+                sights.weaponCamera.gameObject.SetActive(false);
+                playerCamera = OrginalCamera;
+                cameraController.SetCamera(OrginalCamera);
+                toggleAim = false;
+            }
+        }
+        else
+        {
+            Debug.LogWarning("WeaponHolder or weaponCamera is missing on " + currentWeaponModel.name);
+            return;
+        }
+
+    }
+
+    IEnumerator CanADS()
+    {
+        canADS = false;
+        yield return new WaitForSeconds(0.1f);
+        canADS = true;
+    }
 
     public Weapon GetWeapon()
     {

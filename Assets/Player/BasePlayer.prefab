@@ -2766,6 +2766,7 @@ MonoBehaviour:
   playerModel: {fileID: 1060858418276946333}
   aimRotationSpeed: 10
   crosshair: {fileID: 4977749930033282866}
+  toggleAim: 0
   weaponHolder: {fileID: 5057002130131411191}
   ammoInWeapon: {fileID: 4466839706205808731}
   totalAmmo: {fileID: 2653584897977038678}
@@ -3208,9 +3209,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1330489279616476446}
   - {fileID: 8248197980699762306}
   - {fileID: 4855941331538510552}
-  - {fileID: 1330489279616476446}
   m_Father: {fileID: 1060858418276946333}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2363659045353144729

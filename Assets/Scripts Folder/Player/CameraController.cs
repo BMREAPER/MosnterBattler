@@ -114,4 +114,9 @@ public class CameraController : MonoBehaviour
     {
         recoilRotation += amount;
     }
+
+    public void SetCamera(Camera newCamera)
+    {
+        playerCamera = newCamera;
+    }
 }
