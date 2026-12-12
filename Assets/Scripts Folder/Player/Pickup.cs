@@ -41,7 +41,7 @@ public class Pickup : MonoBehaviour, InteractInterface
             else
             {
                 GameManager.gameInstance.AddScore(-cost);
-                player.addWeapon(weapon);
+                player.GetPlayerWeapons().addWeapon(weapon);
                 Debug.Log("Picked up a weapon!");
                 Destroy(gameObject);
             }

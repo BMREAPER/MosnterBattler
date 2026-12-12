@@ -1046,6 +1046,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 202847117}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &257800215 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5057002130131411191, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
+  m_PrefabInstance: {fileID: 997736455550664806}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &272555572
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7210,6 +7215,44 @@ CharacterController:
   m_CorrespondingSourceObject: {fileID: 7634420967530015643, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
   m_PrefabInstance: {fileID: 997736455550664806}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1665921646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1665921623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 002d795eab8dea44b96ba4f0f3b1b040, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerWeapons
+  weapons: []
+  aimTarget: {fileID: 0}
+  aimDistance: 100
+  aimAimableLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  AssultAmmo: 0
+  lightAmmo: 0
+  ShotgunAmmo: 0
+  Arrows: 0
+  throwingKnives: 0
+  toggleAim: 0
+  weaponHolder: {fileID: 257800215}
+--- !u!114 &1665921647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1665921623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c531d30b9f1cebc43a06b7a68bc053f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHealth: 100
 --- !u!1 &1666231021
 GameObject:
   m_ObjectHideFlags: 0
@@ -9940,6 +9983,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 253234251}
     - target: {fileID: 166691380911038218, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
+      propertyPath: playerHealthControler
+      value: 
+      objectReference: {fileID: 1665921647}
+    - target: {fileID: 166691380911038218, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
+      propertyPath: playerWeaponsControler
+      value: 
+      objectReference: {fileID: 1665921646}
+    - target: {fileID: 166691380911038218, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
       propertyPath: playerMovementControler
       value: 
       objectReference: {fileID: 1665921635}
@@ -10147,6 +10198,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6814191684042672452, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1665921635}
+    - targetCorrespondingSourceObject: {fileID: 6814191684042672452, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1665921647}
+    - targetCorrespondingSourceObject: {fileID: 6814191684042672452, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1665921646}
   m_SourcePrefab: {fileID: 100100000, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
 --- !u!4 &1275637440645761689 stripped
 Transform:

@@ -30,7 +30,7 @@ public class AmmoBox : MonoBehaviour, InteractInterface
             return;
         }
         else
-            player.AddAmmo(player.GetWeapon().ammoType, ammoAmount);
+            player.GetPlayerWeapons().AddAmmo(player.GetPlayerWeapons().GetWeapon().ammoType, ammoAmount);
     }
 
     public void Interact2(Player player)
@@ -43,29 +43,29 @@ public class AmmoBox : MonoBehaviour, InteractInterface
         }
         else
         {
-            player.maxAmmo();
+            player.GetPlayerWeapons().maxAmmo();
         }
     }
 
     public int GetCost(Player player)
     {
-        if (player.GetWeapon().ammoType == AmmoType.AssultAmmo)
+        if (player.GetPlayerWeapons().GetWeapon().ammoType == AmmoType.AssultAmmo)
         {
             return AssultAmmoCost;
         }
-        else if (player.GetWeapon().ammoType == AmmoType.ShotgunAmmo)
+        else if (player.GetPlayerWeapons().GetWeapon().ammoType == AmmoType.ShotgunAmmo)
         {
             return ShotgunAmmoCost;
         }
-        else if (player.GetWeapon().ammoType == AmmoType.lightAmmo)
+        else if (player.GetPlayerWeapons().GetWeapon().ammoType == AmmoType.lightAmmo)
         {
             return lightAmmoCost;
         }
-        else if (player.GetWeapon().ammoType == AmmoType.Arrows)
+        else if (player.GetPlayerWeapons().GetWeapon().ammoType == AmmoType.Arrows)
         {
             return ArrowsCost;
         }
-        else if (player.GetWeapon().ammoType == AmmoType.ThrowingKnives)
+        else if (player.GetPlayerWeapons().GetWeapon().ammoType == AmmoType.ThrowingKnives)
         {
             return ThrowingKnivesCost;
         }

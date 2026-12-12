@@ -40,7 +40,7 @@ public class PlayerDamageTrigger : MonoBehaviour
             Player player = other.GetComponent<Player>();
             if (player != null && canDamage)
             {
-                player.takeDamage(10); // Adjust the damage value as needed
+                player.GetPlayerHealth().takeDamage(damageAmount); // Adjust the damage value as needed
                 canDamage = false; // Set the flag to false to prevent immediate re-damage
 
             }

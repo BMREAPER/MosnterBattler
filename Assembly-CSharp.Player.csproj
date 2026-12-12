@@ -70,11 +70,13 @@
     <Compile Include="Assets\Scripts Folder\Enemy\EnemyAI.cs" />
     <Compile Include="Assets\Scripts Folder\Player\AudioManager.cs" />
     <Compile Include="Assets\Scripts Folder\Player\GameManager.cs" />
+    <Compile Include="Assets\Scripts Folder\Player\Player Health.cs" />
     <Compile Include="Assets\Scripts Folder\Idamage.cs" />
     <Compile Include="Assets\Scripts Folder\Player\Interactable.cs" />
     <Compile Include="Assets\Scripts Folder\Projectile.cs" />
     <Compile Include="Assets\Scripts Folder\Player\Pickup.cs" />
     <Compile Include="Assets\Scripts Folder\Player\InteractInterface.cs" />
+    <Compile Include="Assets\Scripts Folder\Player\Player Weapons.cs" />
     <Compile Include="Assets\Scripts Folder\GameModes\Defence Scripts\DefenceObject.cs" />
     <Compile Include="Assets\Scripts Folder\Terrain\Door.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
