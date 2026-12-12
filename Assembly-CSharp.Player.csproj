@@ -83,6 +83,7 @@
     <Compile Include="Assets\Scripts Folder\Enemy\PlayerDamageTrigger.cs" />
     <Compile Include="Assets\Scripts Folder\Terrain\IkeaShelf.cs" />
     <Compile Include="Assets\Scripts Folder\Enemy\QutaCollector.cs" />
+    <Compile Include="Assets\Scripts Folder\Player\Player Kinimatics.cs" />
     <Compile Include="Assets\Scripts Folder\Weapon.cs" />
     <Compile Include="Assets\Scripts Folder\Player\Player.cs" />
     <Compile Include="Assets\Scripts Folder\Player\CameraController.cs" />

@@ -8,16 +8,7 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
-    [Header("IK Components")]
-    [SerializeField] private RigBuilder rigBuilder;
-    [SerializeField] private Rig rig;
-    [SerializeField] TwoBoneIKConstraint rightHandIK;
-    [SerializeField] TwoBoneIKConstraint leftHandIK;
-    [SerializeField] private Transform rightHandIKTarget;
-    [SerializeField] private Transform leftHandIKTarget;
-    private Transform currentRightGrip;
-    private Transform currentLeftGrip;
-    [SerializeField] private MultiAimConstraint bodyConstraint;
+
 
 
   
@@ -66,6 +57,7 @@ public class Player : MonoBehaviour
     [SerializeField] PlayerMovement playerMovementControler;
     [SerializeField] PlayerHealth playerHealthControler;
     [SerializeField] PlayerWeapons playerWeaponsControler;
+    [SerializeField] PlayerKinimatics playerKinimaticsControler;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -73,175 +65,38 @@ public class Player : MonoBehaviour
         playerMovementControler.SetAnimator(animator);
         playerWeaponsControler.SetAnimator(this);
         playerWeaponsControler.setPlayer(this);
-
+        playerKinimaticsControler.SetPlayer(this);
 
 
         OrginalCamera = playerCamera;
         interactable.intitialize(this, playerCamera.transform);
         //TestRightHandIK();
-      
-        rigDebug();
+     
     }
 
-    void TestRightHandIK()
-    {
-        if (testTarget == null)
-        {
-            Debug.LogError("Test Target has not been assigned!");
-            return;
-        }
+   
 
-        var data = rightHandIK.data;
 
-        data.target = testTarget;
-        rightHandIK.data = data;
 
-        rightHandIK.weight = 1f;
-
-        Debug.Log("Test target assigned: " + rightHandIK.data.target);
-
-        for (int i = 0; i < rigBuilder.layers.Count; i++)
-        {
-            var layer = rigBuilder.layers[i];
-
-            Debug.Log(
-                $"Layer {i}: " +
-                $"Rig = {layer.rig}, " +
-                $"Active = {layer.active}"
-            );
-        }
-
-        Debug.Log("Avatar Assigned: " + (animator.avatar != null));
-
-        if (animator.avatar != null)
-        {
-            Debug.Log("Avatar Valid: " + animator.avatar.isValid);
-            Debug.Log("Avatar Human: " + animator.avatar.isHuman);
-        }
-
-        Debug.Log("Animator Enabled: " + animator.enabled);
-    }
-
-    void rigDebug()
-    {
-        Debug.Log("=== IK DEBUG ===");
-
-        Debug.Log("Animator: " + GetComponent<Animator>());
-        Debug.Log("Rig Builder: " + rigBuilder);
-        Debug.Log("Rig Weight: " + (rig != null ? rig.weight : -1));
-
-        Debug.Log("Rig Builder Is Active: " + rigBuilder.enabled);
-
-        Debug.Log("Build Result: " + rigBuilder.Build());
-
-        Debug.Log("Rig Layers: " + rigBuilder.layers.Count);
-
-        if (rigBuilder != null)
-        {
-            Debug.Log("Rig Builder Enabled: " + rigBuilder.enabled);
-            Debug.Log("Rig Layers: " + rigBuilder.layers.Count);
-        }
-
-        if (rightHandIK != null)
-        {
-            Debug.Log("Constraint Weight: " + rightHandIK.weight);
-            Debug.Log("Root: " + rightHandIK.data.root);
-            Debug.Log("Mid: " + rightHandIK.data.mid);
-            Debug.Log("Tip: " + rightHandIK.data.tip);
-            Debug.Log("Target: " + rightHandIK.data.target);
-            Debug.Log("Hint: " + rightHandIK.data.hint);
-        }
-        Debug.Log("Animator Avatar: " + animator.avatar.name);
-        Debug.Log("Animator Root: " + animator.transform.root.name);
-
-        Debug.Log(
-            "Right Arm belongs to Animator hierarchy: " +
-            rightHandIK.data.root.IsChildOf(animator.transform)
-        );
-
-        Debug.Log("Graph Valid: " + rigBuilder.graph.IsValid());
-
-        Debug.Log("Rig Layer Active: " + rigBuilder.layers[0].active);
-
-        Debug.Log("Rig Layer Weight: " + rigBuilder.layers[0].rig.weight);
-
-        Debug.Log("Animator Enabled: " + animator.enabled);
-
-        Debug.Log("Animator Is Initialized: " + animator.isInitialized);
-
-        Debug.Log("Right IK Weight: " + rightHandIK.weight);
-
-        StartCoroutine(CheckRigAfterInitialization());
-    }
-
-    IEnumerator CheckRigAfterInitialization()
-    {
-        yield return null;
-
-        Debug.Log("=== SECOND IK CHECK ===");
-
-        Debug.Log("Animator Initialized: " + animator.isInitialized);
-        Debug.Log("Graph Valid: " + rigBuilder.graph.IsValid());
-
-        Debug.Log("Right Hand Position: " +
-            rightHandIK.data.tip.position);
-
-        Debug.Log("Target Position: " +
-            rightHandIK.data.target.position);
-    }
     // Update is called once per frame
     void Update()
     {
 
         playerMovementControler.Move();
         playerWeaponsControler.Weapon();
+        playerKinimaticsControler.UpdateBodyAimr();
         UpdateAmmoUI();
         UpdateScore();
-        //UpdateAim();
-        //UpdateBodyAim();
-        updateCrosshair();
-        UpdateBodyAimr();
-      
-
      
-       
-       /* if(equipedWeapon == null)
-        {
-            DisableWeaponIK();
-        }*/
+        updateCrosshair();
 
     }
 
     void LateUpdate()
     {
- /*       if (equipedWeapon == null) return;
-
-        if (currentRightGrip != null && rightHandIKTarget != null)
-        {
-            rightHandIKTarget.SetPositionAndRotation(
-                currentRightGrip.position,
-                currentRightGrip.rotation
-            );
-        }
-
-        if (currentLeftGrip != null && leftHandIKTarget != null)
-        {
-            leftHandIKTarget.SetPositionAndRotation(
-                currentLeftGrip.position,
-                currentLeftGrip.rotation
-            );
-        }*/
+       
     }
 
-    //Weapon Use
-
-
-    
-
-
-    //Weapon Code
-
-    // Switch between primary and secondary weapons
    
 /*    void AimDownSights()
     {
@@ -311,28 +166,7 @@ public class Player : MonoBehaviour
 
     }
 
-    void UpdateBodyAimr()
-    {
-        if (bodyConstraint == null || aimTarget == null)
-            return;
 
-        Ray ray = playerCamera.ViewportPointToRay(
-            new Vector3(0.5f, 0.5f, 0f)
-        );
-
-        Vector3 targetPosition;
-
-        if (Physics.Raycast(ray, out RaycastHit hit, aimDistance))
-        {
-            targetPosition = hit.point;
-        }
-        else
-        {
-            targetPosition = ray.origin + ray.direction * aimDistance;
-        }
-
-        aimTarget.position = targetPosition;
-    }
 
     void UpdateAmmoUI()
     {
@@ -401,18 +235,7 @@ public class Player : MonoBehaviour
         aimTarget.position = targetPoint;
     }
 
-    void UpdateBodyAim()
-    {
-        Vector3 aimDirection = playerCamera.transform.forward;
-
-        Quaternion targetRotation = Quaternion.LookRotation(aimDirection);
-
-        playerModel.rotation = Quaternion.Slerp(
-            playerModel.rotation,
-            targetRotation,
-            aimRotationSpeed * Time.deltaTime
-        );
-    }
+ 
 
     //Misc UI Code
     void UpdateScore()
@@ -449,5 +272,9 @@ public class Player : MonoBehaviour
     public CameraController GetCameraControler()
     {
         return cameraController;
+    }
+    public PlayerKinimatics GetPlayerKinimatics()
+    {
+        return playerKinimaticsControler;
     }
 }

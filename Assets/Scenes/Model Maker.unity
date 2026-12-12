@@ -1736,6 +1736,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3516630956573553018, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
   m_PrefabInstance: {fileID: 997736455550664806}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &426649430 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2363659045353144729, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
+  m_PrefabInstance: {fileID: 997736455550664806}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70b342d8ce5c2fd48b8fa3147d48d1d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Animation.Rigging::UnityEngine.Animations.Rigging.Rig
 --- !u!4 &440158423 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7194184534235616147, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
@@ -3729,6 +3740,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 908605715}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &915836185 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3664270178307679414, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
+  m_PrefabInstance: {fileID: 997736455550664806}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeda7bfbf984f2a4da5ab4b8967b115d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Animation.Rigging::UnityEngine.Animations.Rigging.TwoBoneIKConstraint
 --- !u!1 &933724505
 GameObject:
   m_ObjectHideFlags: 0
@@ -6670,6 +6692,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7285156506970774173, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
   m_PrefabInstance: {fileID: 997736455550664806}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1464488976 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8513846812171479, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
+  m_PrefabInstance: {fileID: 997736455550664806}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeda7bfbf984f2a4da5ab4b8967b115d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Animation.Rigging::UnityEngine.Animations.Rigging.TwoBoneIKConstraint
 --- !u!1001 &1487567432
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7210,6 +7243,17 @@ MonoBehaviour:
   gravity: -9.81
   jumpCooldown: 0.5
   hasJumpAnim: 0
+--- !u!114 &1665921636 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3214275694053435341, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
+  m_PrefabInstance: {fileID: 997736455550664806}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1665921623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fff0960ef4ea6e04eac66b4a7fd2189d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Animation.Rigging::UnityEngine.Animations.Rigging.RigBuilder
 --- !u!143 &1665921638 stripped
 CharacterController:
   m_CorrespondingSourceObject: {fileID: 7634420967530015643, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
@@ -7253,6 +7297,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
+--- !u!114 &1665921648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1665921623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2dfed308a37b6d4fa97610a214a7015, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerKinimatics
+  aimTarget: {fileID: 2138607619}
+  aimDistance: 100
+  rigBuilder: {fileID: 1665921636}
+  rig: {fileID: 426649430}
+  rightHandIK: {fileID: 1464488976}
+  leftHandIK: {fileID: 915836185}
+  rightHandIKTarget: {fileID: 0}
+  leftHandIKTarget: {fileID: 0}
+  bodyConstraint: {fileID: 1340058274}
 --- !u!1 &1666231021
 GameObject:
   m_ObjectHideFlags: 0
@@ -9994,6 +10059,10 @@ PrefabInstance:
       propertyPath: playerMovementControler
       value: 
       objectReference: {fileID: 1665921635}
+    - target: {fileID: 166691380911038218, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
+      propertyPath: playerKinimaticsControler
+      value: 
+      objectReference: {fileID: 1665921648}
     - target: {fileID: 1060858418276946333, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -281.74997
@@ -10204,6 +10273,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6814191684042672452, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1665921646}
+    - targetCorrespondingSourceObject: {fileID: 6814191684042672452, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1665921648}
   m_SourcePrefab: {fileID: 100100000, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
 --- !u!4 &1275637440645761689 stripped
 Transform:

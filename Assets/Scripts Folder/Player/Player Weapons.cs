@@ -190,10 +190,11 @@ public class PlayerWeapons : MonoBehaviour
         SetWeaponAnimator(weapon);
 
 
-        //adjustWeaponIK();
+        player.GetPlayerKinimatics().adjustWeaponIK(currentWeaponModel);
 
-        // Set ammunition
-        MagSize = weapon.magazineSize;
+
+          // Set ammunition
+          MagSize = weapon.magazineSize;
     }
 
      public Weapon GetWeapon()
@@ -331,50 +332,6 @@ public class PlayerWeapons : MonoBehaviour
 
 
     }
-
-    void EnableWeaponIK()
-    {
-        WeaponHolder grip =
-            currentWeaponModel.GetComponent<WeaponHolder>();
-
-        if (grip == null)
-        {
-            Debug.LogError("WeaponHolder missing!");
-            return;
-        }
-
-     /*   rightHandIK.data.target = grip.rightHandGrip;
-        leftHandIK.data.target = grip.leftHandGrip;*/
-
-    }
-  /*  void adjustWeaponIK()
-    {
-        if (currentWeaponModel == null) return;
-
-        WeaponHolder grip = currentWeaponModel.GetComponent<WeaponHolder>();
-        if (grip == null)
-        {
-            Debug.LogError("WeaponHolder missing on " + currentWeaponModel.name);
-            DisableWeaponIK();
-            return;
-        }
-
-        // Cache the weapon's grip transforms for LateUpdate to follow
-        currentRightGrip = grip.rightHandGrip;
-        currentLeftGrip = grip.leftHandGrip;
-
-        // Enable IK weights (only enable left hand if the weapon actually has a left grip)
-        rightHandIK.weight = (currentRightGrip != null) ? 1f : 0f;
-        leftHandIK.weight = (currentLeftGrip != null) ? 1f : 0f;
-    }*/
-
-/*    void DisableWeaponIK()
-    {
-        currentRightGrip = null;
-        currentLeftGrip = null;
-        rightHandIK.weight = 0f;
-        leftHandIK.weight = 0f;
-    }*/
 
     void attack()
     {
