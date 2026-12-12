@@ -41,6 +41,7 @@ public class PlayerDamageTrigger : MonoBehaviour
             if (player != null && canDamage)
             {
                 player.GetPlayerHealth().takeDamage(damageAmount); // Adjust the damage value as needed
+                player.GetPlayerAudioManager().PlayTakeDamageSound(); // Play the damage sound
                 canDamage = false; // Set the flag to false to prevent immediate re-damage
 
             }

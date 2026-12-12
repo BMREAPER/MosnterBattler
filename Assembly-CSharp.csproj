@@ -80,6 +80,7 @@
     <Compile Include="Assets\Scripts Folder\GameModes\Defence Scripts\DefenceObject.cs" />
     <Compile Include="Assets\Scripts Folder\Terrain\Door.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
+    <Compile Include="Assets\Scripts Folder\Player\Player Audio Manager.cs" />
     <Compile Include="Assets\Scripts Folder\Enemy\PlayerDamageTrigger.cs" />
     <Compile Include="Assets\Scripts Folder\Terrain\IkeaShelf.cs" />
     <Compile Include="Assets\Scripts Folder\Enemy\QutaCollector.cs" />

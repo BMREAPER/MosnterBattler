@@ -8,22 +8,10 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
-
-
-
-  
-
-   
-
-    
-
     [Header("Animation")]
     [SerializeField] Animator animator;
-  
-    [Header("Audio")]
-    [SerializeField] AudioSource audioSource;
-    [SerializeField] AudioClip aTakeDamage;
 
+    [Header("Camera")]
     [SerializeField] Camera playerCamera;
     [SerializeField] CameraController cameraController;
     private Camera OrginalCamera;
@@ -33,31 +21,24 @@ public class Player : MonoBehaviour
     [SerializeField] float aimDistance = 100f;
     [SerializeField] LayerMask aimAimableLayers;
 
+    [Header("Player Model")]
     [SerializeField] Transform playerModel;
     [SerializeField] float aimRotationSpeed = 10f;
     [SerializeField] UnityEngine.UI.Image crosshair;
  
-
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI ammoInWeapon;
     [SerializeField] private TextMeshProUGUI totalAmmo;
     [SerializeField] private TextMeshProUGUI Divider;
     [SerializeField] private TextMeshProUGUI Score;
 
-    [Header("Interact")]
+    [Header("Player Scripts")]
     [SerializeField] Interactable interactable;
-
-    private float currentHealth;
-
-
-   
-
-    [SerializeField] private Transform testTarget;
-
     [SerializeField] PlayerMovement playerMovementControler;
     [SerializeField] PlayerHealth playerHealthControler;
     [SerializeField] PlayerWeapons playerWeaponsControler;
     [SerializeField] PlayerKinimatics playerKinimaticsControler;
+    [SerializeField] PlayerAudioManager playerAudioManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -166,8 +147,6 @@ public class Player : MonoBehaviour
 
     }
 
-
-
     void UpdateAmmoUI()
     {
         if (playerWeaponsControler.GetWeapon() == null || playerWeaponsControler.GetWeapon().ammoType == AmmoType.None)
@@ -194,50 +173,6 @@ public class Player : MonoBehaviour
         }
     }
 
-    /*   void UseAbility()
-       {
-           if(abilityWeapon != null)
-           {
-              if (abilityWeapon.weaponType == WeaponType.Ranged)
-              {
-                   // Implement ranged ability logic
-                   GameObject projectile = Instantiate(abilityWeapon.projectilePrefab, transform.position + transform.forward, Quaternion.identity);
-               }
-              else if (abilityWeapon.weaponType == WeaponType.Melee)
-              {
-                   // Implement melee ability logic
-
-              }
-           }
-       }*/
-
-    void UpdateAim()
-    {
-        if (playerCamera == null || aimTarget == null)
-            return;
-
-        Ray ray = new Ray(
-            playerCamera.transform.position,
-            playerCamera.transform.forward
-        );
-
-        Vector3 targetPoint;
-
-        if (Physics.Raycast(ray, out RaycastHit hit, aimDistance, ~aimAimableLayers))
-        {
-            targetPoint = hit.point;
-        }
-        else
-        {
-            targetPoint = ray.origin + ray.direction * aimDistance;
-        }
-
-        aimTarget.position = targetPoint;
-    }
-
- 
-
-    //Misc UI Code
     void UpdateScore()
     {
         if (Score != null)
@@ -250,7 +185,6 @@ public class Player : MonoBehaviour
     {
         return animator;
     }
-
 
     // Player Getters
     public PlayerHealth GetPlayerHealth()
@@ -276,5 +210,9 @@ public class Player : MonoBehaviour
     public PlayerKinimatics GetPlayerKinimatics()
     {
         return playerKinimaticsControler;
+    }
+    public PlayerAudioManager GetPlayerAudioManager()
+    {
+        return playerAudioManager;
     }
 }
