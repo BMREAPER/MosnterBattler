@@ -3,16 +3,20 @@
   "WorkspaceRootPath": "D:\\SkatingGame\\MosnterBattler\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|d:\\skatinggame\\mosnterbattler\\assets\\scripts folder\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts folder\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|d:\\skatinggame\\mosnterbattler\\assets\\scripts folder\\player\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts folder\\player\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|d:\\skatinggame\\mosnterbattler\\assets\\scripts folder\\player\\player movement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts folder\\player\\player movement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Scripts Folder\\Player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|D:\\SkatingGame\\MosnterBattler\\assets\\scripts folder\\player\\weaponholder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts folder\\player\\weaponholder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|D:\\SkatingGame\\MosnterBattler\\assets\\scripts folder\\enemy\\playerdamagetrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts folder\\enemy\\playerdamagetrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|D:\\SkatingGame\\MosnterBattler\\assets\\scripts folder\\projectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -47,40 +51,12 @@
       "RelativeMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts folder\\enemy\\wavemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|D:\\SkatingGame\\MosnterBattler\\assets\\scripts folder\\terrain\\door.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts folder\\terrain\\door.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|D:\\SkatingGame\\MosnterBattler\\assets\\scripts folder\\player\\randomweaponspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts folder\\player\\randomweaponspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|D:\\SkatingGame\\MosnterBattler\\assets\\scripts folder\\terrain\\ikeashelf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts folder\\terrain\\ikeashelf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|D:\\SkatingGame\\MosnterBattler\\assets\\scripts folder\\gamemodes\\defence scripts\\defenceobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts folder\\gamemodes\\defence scripts\\defenceobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|D:\\SkatingGame\\MosnterBattler\\assets\\scripts folder\\player\\audiomanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts folder\\player\\audiomanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|D:\\SkatingGame\\MosnterBattler\\assets\\scripts folder\\toonshader2.shader||{3B902123-F8A7-4915-9F01-361F908088D0}",
-      "RelativeMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts folder\\toonshader2.shader||{3B902123-F8A7-4915-9F01-361F908088D0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|D:\\SkatingGame\\MosnterBattler\\assets\\scripts folder\\enemy\\qutacollector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts folder\\enemy\\qutacollector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|D:\\SkatingGame\\MosnterBattler\\assets\\scripts folder\\player\\interactinterface.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts folder\\player\\interactinterface.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|D:\\SkatingGame\\MosnterBattler\\assets\\scripts folder\\enemy\\enemyscriptable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DED5B99F-183C-E98B-AC1C-7E4DDF9176CC}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts folder\\enemy\\enemyscriptable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -90,23 +66,37 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Door.cs",
-              "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Terrain\\Door.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Terrain\\Door.cs",
-              "ToolTip": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Terrain\\Door.cs",
-              "RelativeToolTip": "Assets\\Scripts Folder\\Terrain\\Door.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAADkAAAANAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "Player Movement.cs",
+              "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Player\\Player Movement.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Player\\Player Movement.cs",
+              "ToolTip": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Player\\Player Movement.cs",
+              "RelativeToolTip": "Assets\\Scripts Folder\\Player\\Player Movement.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-13T04:00:51.197Z"
+              "WhenOpened": "2026-12-12T09:22:00.697Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 0,
+              "Title": "Player.cs",
+              "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Player\\Player.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Player\\Player.cs",
+              "ToolTip": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Player\\Player.cs*",
+              "RelativeToolTip": "Assets\\Scripts Folder\\Player\\Player.cs*",
+              "ViewState": "AgIAACsAAAAAAAAAAAAUwFIAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T09:17:28.281Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
               "Title": "GameManager.cs",
               "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Player\\GameManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Player\\GameManager.cs",
@@ -118,7 +108,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "Pickup.cs",
               "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Player\\Pickup.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Player\\Pickup.cs",
@@ -126,12 +116,11 @@
               "RelativeToolTip": "Assets\\Scripts Folder\\Player\\Pickup.cs",
               "ViewState": "AgIAAAkAAAAAAAAAAAAAACIAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-12T04:29:26.589Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-12T04:29:26.589Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 13,
               "Title": "InteractInterface.cs",
               "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Player\\InteractInterface.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Player\\InteractInterface.cs",
@@ -143,7 +132,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "Interactable.cs",
               "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Player\\Interactable.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Player\\Interactable.cs",
@@ -155,7 +144,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 12,
               "Title": "AudioManager.cs",
               "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Player\\AudioManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Player\\AudioManager.cs",
@@ -167,7 +156,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "WaveManager.cs",
               "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Enemy\\WaveManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Enemy\\WaveManager.cs",
@@ -179,7 +168,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "CameraController.cs",
               "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Player\\CameraController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Player\\CameraController.cs",
@@ -187,38 +176,22 @@
               "RelativeToolTip": "Assets\\Scripts Folder\\Player\\CameraController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-10T04:54:12.675Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-10T04:54:12.675Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "PlayerDamageTrigger.cs",
-              "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Enemy\\PlayerDamageTrigger.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Enemy\\PlayerDamageTrigger.cs",
-              "ToolTip": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Enemy\\PlayerDamageTrigger.cs",
-              "RelativeToolTip": "Assets\\Scripts Folder\\Enemy\\PlayerDamageTrigger.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAACEAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-10T03:05:22.022Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
               "Title": "Player.cs",
               "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Player.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Player.cs",
               "ToolTip": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Player.cs",
               "RelativeToolTip": "Assets\\Scripts Folder\\Player.cs",
-              "ViewState": "AgIAADYAAAAAAAAAAAAUwGECAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-03T07:01:37.782Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-03T07:01:37.782Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "WeaponHolder.cs",
               "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Player\\WeaponHolder.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Player\\WeaponHolder.cs",
@@ -226,12 +199,11 @@
               "RelativeToolTip": "Assets\\Scripts Folder\\Player\\WeaponHolder.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-07T23:14:09.173Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-07T23:14:09.173Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Projectile.cs",
               "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Projectile.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Projectile.cs",
@@ -239,12 +211,11 @@
               "RelativeToolTip": "Assets\\Scripts Folder\\Projectile.cs",
               "ViewState": "AgIAAAkAAAAAAAAAAAAAABMAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-03T06:33:11.279Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-03T06:33:11.279Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "EnemyAI.cs",
               "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Enemy\\EnemyAI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Enemy\\EnemyAI.cs",
@@ -256,7 +227,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "Weapon.cs",
               "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Weapon.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Weapon.cs",
@@ -264,80 +235,7 @@
               "RelativeToolTip": "Assets\\Scripts Folder\\Weapon.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAADEAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-03T06:35:31.02Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "RandomWeaponSpawner.cs",
-              "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Player\\RandomWeaponSpawner.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Player\\RandomWeaponSpawner.cs",
-              "ToolTip": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Player\\RandomWeaponSpawner.cs",
-              "RelativeToolTip": "Assets\\Scripts Folder\\Player\\RandomWeaponSpawner.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T08:59:49.737Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "DefenceObject.cs",
-              "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\GameModes\\Defence Scripts\\DefenceObject.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts Folder\\GameModes\\Defence Scripts\\DefenceObject.cs",
-              "ToolTip": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\GameModes\\Defence Scripts\\DefenceObject.cs",
-              "RelativeToolTip": "Assets\\Scripts Folder\\GameModes\\Defence Scripts\\DefenceObject.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAALAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-14T09:23:39.108Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "IkeaShelf.cs",
-              "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Terrain\\IkeaShelf.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Terrain\\IkeaShelf.cs",
-              "ToolTip": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Terrain\\IkeaShelf.cs",
-              "RelativeToolTip": "Assets\\Scripts Folder\\Terrain\\IkeaShelf.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-05T20:20:29.04Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "QutaCollector.cs",
-              "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Enemy\\QutaCollector.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Enemy\\QutaCollector.cs",
-              "ToolTip": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Enemy\\QutaCollector.cs",
-              "RelativeToolTip": "Assets\\Scripts Folder\\Enemy\\QutaCollector.cs",
-              "ViewState": "AgIAACcAAAAAAAAAAAAAACAAAAAZAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-14T17:23:01.761Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "ToonShader2.shader",
-              "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\ToonShader2.shader",
-              "RelativeDocumentMoniker": "Assets\\Scripts Folder\\ToonShader2.shader",
-              "ToolTip": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\ToonShader2.shader",
-              "RelativeToolTip": "Assets\\Scripts Folder\\ToonShader2.shader",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAbAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
-              "WhenOpened": "2026-08-19T02:51:23.637Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "EnemyScriptable.cs",
-              "DocumentMoniker": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Enemy\\EnemyScriptable.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts Folder\\Enemy\\EnemyScriptable.cs",
-              "ToolTip": "D:\\SkatingGame\\MosnterBattler\\Assets\\Scripts Folder\\Enemy\\EnemyScriptable.cs",
-              "RelativeToolTip": "Assets\\Scripts Folder\\Enemy\\EnemyScriptable.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-03T06:28:28.415Z"
+              "WhenOpened": "2026-08-03T06:35:31.02Z"
             }
           ]
         }

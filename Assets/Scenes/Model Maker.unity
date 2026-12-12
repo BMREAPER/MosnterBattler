@@ -7186,6 +7186,30 @@ MonoBehaviour:
   - {fileID: 1459944003}
   - {fileID: 1957800655}
   - {fileID: 1264143400}
+--- !u!114 &1665921635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1665921623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60c8209838220354c8a6e6e78b695932, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  controller: {fileID: 1665921638}
+  maxSpeed: 10
+  maxStamina: 100
+  jumpHeight: 2
+  gravity: -9.81
+  jumpCooldown: 0.5
+  hasJumpAnim: 0
+--- !u!143 &1665921638 stripped
+CharacterController:
+  m_CorrespondingSourceObject: {fileID: 7634420967530015643, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
+  m_PrefabInstance: {fileID: 997736455550664806}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1666231021
 GameObject:
   m_ObjectHideFlags: 0
@@ -9915,6 +9939,10 @@ PrefabInstance:
       propertyPath: rightHandIKTarget
       value: 
       objectReference: {fileID: 253234251}
+    - target: {fileID: 166691380911038218, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
+      propertyPath: playerMovementControler
+      value: 
+      objectReference: {fileID: 1665921635}
     - target: {fileID: 1060858418276946333, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -281.74997
@@ -10116,6 +10144,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6814191684042672452, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1665921634}
+    - targetCorrespondingSourceObject: {fileID: 6814191684042672452, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1665921635}
   m_SourcePrefab: {fileID: 100100000, guid: 24147154695facb479d66bb1e1e6990e, type: 3}
 --- !u!4 &1275637440645761689 stripped
 Transform:

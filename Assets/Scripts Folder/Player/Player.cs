@@ -21,15 +21,9 @@ public class Player : MonoBehaviour, Idamage
 
     [Header("Player Stats")]
     [SerializeField] float maxHealth = 100f;
-    [SerializeField] float maxSpeed = 10f;
-    [SerializeField] float maxStamina = 100f;
-    [SerializeField] float jumpHeight = 2f;
-    [SerializeField] float gravity = -9.81f;
+  
 
-    [Header("Jump Settings")]
-    [SerializeField] float jumpCooldown = 0.5f;
-    public bool hasJumpAnim = false;
-    private float jumpTimer = 0f;
+   
 
     [Header("Player Weapons")]
     [SerializeField] List<Weapon> weapons;
@@ -45,10 +39,7 @@ public class Player : MonoBehaviour, Idamage
 
     [Header("Animation")]
     [SerializeField] Animator animator;
-    private Vector2 movementInput;
-
-
-
+  
     [Header("Audio")]
     [SerializeField] AudioSource audioSource;
     [SerializeField] AudioClip aTakeDamage;
@@ -83,23 +74,21 @@ public class Player : MonoBehaviour, Idamage
     [SerializeField] Interactable interactable;
 
     private float currentHealth;
-    private float currentSpeed = 0;
-    private float currentStamina;
-    private float moveSpeed = 5f;
 
-    [SerializeField] CharacterController controller;
-    private Vector3 velocity;
+
+   
 
     [SerializeField] private Transform testTarget;
+
+    [SerializeField] PlayerMovement playerMovementControler;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        playerMovementControler.SetAnimator(animator);
 
         currentHealth = maxHealth;
-        currentStamina = maxStamina;
-        moveSpeed = maxSpeed;
-        currentSpeed = maxSpeed;
+      
         if (weapons.Count > 0)
         {
             equipedWeapon = weapons[0];
@@ -222,7 +211,8 @@ public class Player : MonoBehaviour, Idamage
     // Update is called once per frame
     void Update()
     {
-        Move();
+
+        playerMovementControler.Move();
         Weapon();
         UpdateAmmoUI();
         UpdateScore();
@@ -232,11 +222,7 @@ public class Player : MonoBehaviour, Idamage
         UpdateBodyAimr();
         attackTimer -= Time.deltaTime;
 
-        if (jumpTimer > 0f)
-        {
-            jumpTimer -= Time.deltaTime;
-        }
-        
+     
        
         if(equipedWeapon == null)
         {
@@ -268,65 +254,9 @@ public class Player : MonoBehaviour, Idamage
     }
 
 
-    void Move()
-    {
-        moveSpeed = currentSpeed;
-        // Get WASD input
-        movementInput = Keyboard.current != null
-       ? new Vector2(
-           (Keyboard.current.dKey.isPressed ? 1 : 0) - (Keyboard.current.aKey.isPressed ? 1 : 0),
-           (Keyboard.current.wKey.isPressed ? 1 : 0) - (Keyboard.current.sKey.isPressed ? 1 : 0))
-       : Vector2.zero;
+   
 
-        // Convert input into movement direction
-        Vector3 move = transform.right * movementInput.x +
-                transform.forward * movementInput.y;
-
-        // Normalize so moving diagonally isn't faster
-        if (move.magnitude > 1f)
-        {
-            move.Normalize();
-        }
-
-        // Apply horizontal movement
-        controller.Move(move * moveSpeed * Time.deltaTime);
-
-        // Keep player grounded
-        if (controller.isGrounded && velocity.y < 0)
-        {
-            velocity.y = -2f;
-        }
-
-        // Jump
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && jumpTimer <= 0f)
-        {
-
-
-            if (hasJumpAnim == true)
-            {
-                animator.SetTrigger("Jump");
-            }
-            else
-                Jump();
-
-            // Start jump cooldown
-            jumpTimer = jumpCooldown;
-        }
-
-        // Apply gravity
-        velocity.y += gravity * Time.deltaTime;
-
-        // Apply vertical movement
-        controller.Move(velocity * Time.deltaTime);
-
-        animator.SetFloat("MoveX", movementInput.x, 0.1f, Time.deltaTime);
-        animator.SetFloat("MoveY", movementInput.y, 0.1f, Time.deltaTime);
-    }
-
-    public void Jump()
-    {
-        velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
-    }
+  
 
     // Implementing the Idamage interface methods
     public void takeDamage(float amountOfDamageTaken)
@@ -353,8 +283,7 @@ public class Player : MonoBehaviour, Idamage
 
     public void CutSpeed(float duration, float strength)
     {
-        currentSpeed -= strength;
-        Invoke(nameof(ResetSpeed), duration);
+      
     }
 
     public void TickDamage(float duration, float amountPerTick, float tickRate)
@@ -364,7 +293,7 @@ public class Player : MonoBehaviour, Idamage
 
     private void ResetSpeed()
     {
-        currentSpeed = maxSpeed;
+       
     }
 
     private IEnumerator ApplyTickDamage(float duration, float amountPerTick, float tickRate)
@@ -1104,16 +1033,7 @@ public class Player : MonoBehaviour, Idamage
         }
     }
 
-    //Movement Code
-    public void StopPlayerMovement()
-    {
-        currentSpeed = 0f;
-    }
 
-    public void ResumePlayerMovement()
-    {
-        currentSpeed = maxSpeed;
-    }
 
     /*   void UseAbility()
        {
@@ -1176,5 +1096,10 @@ public class Player : MonoBehaviour, Idamage
         {
             Score.text = GameManager.gameInstance.GetScore().ToString();
         }
+    }
+
+    public Animator GetAnimator()
+    {
+        return animator;
     }
 }

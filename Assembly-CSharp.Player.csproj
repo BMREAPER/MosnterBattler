@@ -63,6 +63,7 @@
   <ItemGroup>
     <Compile Include="Assets\Scripts Folder\Enemy\WaveManager.cs" />
     <Compile Include="Assets\Scripts Folder\Enemy\EnemyScriptable.cs" />
+    <Compile Include="Assets\Scripts Folder\Player\Player Movement.cs" />
     <Compile Include="Assets\Scripts Folder\Player\AmmoBox.cs" />
     <Compile Include="Assets\Scripts Folder\Player\WeaponHolder.cs" />
     <Compile Include="Assets\Purchased Assets\Low Poly Guns\Scripts\GunsMenu.cs" />
@@ -80,8 +81,8 @@
     <Compile Include="Assets\Scripts Folder\Enemy\PlayerDamageTrigger.cs" />
     <Compile Include="Assets\Scripts Folder\Terrain\IkeaShelf.cs" />
     <Compile Include="Assets\Scripts Folder\Enemy\QutaCollector.cs" />
-    <Compile Include="Assets\Scripts Folder\Player.cs" />
     <Compile Include="Assets\Scripts Folder\Weapon.cs" />
+    <Compile Include="Assets\Scripts Folder\Player\Player.cs" />
     <Compile Include="Assets\Scripts Folder\Player\CameraController.cs" />
     <Compile Include="Assets\Purchased Assets\Low Poly Guns\Scripts\GunView.cs" />
     <Compile Include="Assets\Scripts Folder\Player\RandomWeaponSpawner.cs" />
