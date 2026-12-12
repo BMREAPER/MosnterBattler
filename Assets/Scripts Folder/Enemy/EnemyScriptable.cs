@@ -14,6 +14,8 @@ public class EnemyScriptable : ScriptableObject
     public float moveSpeed = 5f;
     public float attackRange = 2f;
     public float attackRate = 1f;
+    public float aggroRange = 10f;
+
     public Projectile projectilePrefab;
 
     [Header("Rewards")]

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f05aab92eb78b214591fd7bb34ecd75c, type: 3}
+  m_Name: BaseSword
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  weaponName: BaseDagger
+  description: 
+  weaponType: 0
+  weaponModel: {fileID: 2940455182527409420, guid: 46a17cb8ef8928d428d026002568556b, type: 3}
+  weaponDrop: {fileID: 2940455182527409420, guid: 9f8f62af7bf24154d9021218163d8450, type: 3}
+  animationType: 1
+  hasShootingAnim: 0
+  holdPositionOffset: {x: 0, y: 0, z: 0}
+  holdRotationOffset: {x: 0, y: 0, z: 0}
+  holdSize: {x: 0, y: 0, z: 0}
+  weaponCamera: {fileID: 0}
+  audioVolume: 1
+  audio: {fileID: 0}
+  damage: 15
+  attackRate: 0.11
+  range: 1
+  weaponPrefab: {fileID: 6190524493390365347, guid: c33f5eaa2a4322e4b8ab2898329b7a9d, type: 3}
+  projectilePrefab: {fileID: 6190524493390365347, guid: c33f5eaa2a4322e4b8ab2898329b7a9d, type: 3}
+  projectileSpeed: 30
+  magazineSize: 30
+  currentAmmo: 30
+  reloadTime: 2
+  muzzleTransform: {fileID: 0}
+  fireMode: 0
+  ammoType: 0
+  recoil: 1
+  swingRadius: 1.5
+  swingAngle: 90

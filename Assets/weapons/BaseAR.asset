@@ -19,9 +19,10 @@ MonoBehaviour:
   weaponDrop: {fileID: 4155818255874090104, guid: 3f2fa811603eec648a412a02e1d0094d, type: 3}
   animationType: 6
   hasShootingAnim: 0
-  holdPositionOffset: {x: -0.284, y: -0.096, z: -0.072}
-  holdRotationOffset: {x: 14.1286745, y: 67.57816, z: 2.832462}
+  holdPositionOffset: {x: -0.13449708, y: -0.06113875, z: 0.1193102}
+  holdRotationOffset: {x: 2.675965, y: 83.189514, z: 358.7232}
   holdSize: {x: 0.06, y: 0.06, z: 0.06}
+  weaponCamera: {fileID: 0}
   audioVolume: 1
   audio: {fileID: 8300000, guid: e8d7369d453538141a8efe9e3d1f0fc0, type: 3}
   damage: 25
