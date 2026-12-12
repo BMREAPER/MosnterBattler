@@ -18,7 +18,7 @@ public class PlayerWeapons : MonoBehaviour
     [SerializeField] Transform aimTarget;
     [SerializeField] float aimDistance = 100f;
     [SerializeField] LayerMask aimAimableLayers;
-
+    Camera orginalCamera;
     //Ammo types
     public int AssultAmmo = 0;
     public int lightAmmo = 0;
@@ -63,6 +63,8 @@ public class PlayerWeapons : MonoBehaviour
 
         // Get weapon grip component
         WeaponHolder grip = currentWeaponModel.GetComponent<WeaponHolder>();
+
+        orginalCamera = player.GetPlayerCamera();
     }
 
     public void SetAnimator(Player player)
@@ -104,7 +106,7 @@ public class PlayerWeapons : MonoBehaviour
 
             if (Mouse.current.rightButton.isPressed)
             {
-                //AimDownSights();
+                AimDownSights();
             }
 
             if (Keyboard.current.qKey.wasPressedThisFrame)
@@ -132,6 +134,42 @@ public class PlayerWeapons : MonoBehaviour
 
     }
 
+    void AimDownSights()
+    {
+        WeaponHolder sights = currentWeaponModel.GetComponent<WeaponHolder>();
+
+        if (sights != null && sights.weaponCamera != null && canADS == true)
+        {
+            StartCoroutine(CanADS());
+            if (toggleAim == false)
+            {
+                sights.weaponCamera.gameObject.SetActive(true);
+                player.SetPlayerCamera(sights.weaponCamera);
+                player.GetCameraControler().SetCamera(sights.weaponCamera);
+                toggleAim = true;
+            }
+            else
+            {
+                sights.weaponCamera.gameObject.SetActive(false);
+                player.SetPlayerCamera(orginalCamera);
+                player.GetCameraControler().SetCamera(orginalCamera);
+                toggleAim = false;
+            }
+        }
+        else
+        {
+            Debug.LogWarning("WeaponHolder or weaponCamera is missing on " + currentWeaponModel.name);
+            return;
+        }
+
+    }
+
+    IEnumerator CanADS()
+    {
+        canADS = false;
+        yield return new WaitForSeconds(0.1f);
+        canADS = true;
+    }
 
     void switchWeapon()
     {
@@ -201,8 +239,12 @@ public class PlayerWeapons : MonoBehaviour
     {
         return equipedWeapon;
     }
+    public GameObject GetWeaponModel()
+    {
+        return currentWeaponModel;
+    }
 
-   public void addWeapon(Weapon weapon)
+    public void addWeapon(Weapon weapon)
     {
         if (weapons.Count < 3)
         {

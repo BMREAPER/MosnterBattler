@@ -16,22 +16,6 @@ public class Player : MonoBehaviour
     [SerializeField] CameraController cameraController;
     private Camera OrginalCamera;
 
-    [Header("Aiming")]
-    [SerializeField] Transform aimTarget;
-    [SerializeField] float aimDistance = 100f;
-    [SerializeField] LayerMask aimAimableLayers;
-
-    [Header("Player Model")]
-    [SerializeField] Transform playerModel;
-    [SerializeField] float aimRotationSpeed = 10f;
-    [SerializeField] UnityEngine.UI.Image crosshair;
- 
-    [Header("UI")]
-    [SerializeField] private TextMeshProUGUI ammoInWeapon;
-    [SerializeField] private TextMeshProUGUI totalAmmo;
-    [SerializeField] private TextMeshProUGUI Divider;
-    [SerializeField] private TextMeshProUGUI Score;
-
     [Header("Player Scripts")]
     [SerializeField] Interactable interactable;
     [SerializeField] PlayerMovement playerMovementControler;
@@ -39,6 +23,7 @@ public class Player : MonoBehaviour
     [SerializeField] PlayerWeapons playerWeaponsControler;
     [SerializeField] PlayerKinimatics playerKinimaticsControler;
     [SerializeField] PlayerAudioManager playerAudioManager;
+    [SerializeField] PlayerUI playerUI;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -47,17 +32,12 @@ public class Player : MonoBehaviour
         playerWeaponsControler.SetAnimator(this);
         playerWeaponsControler.setPlayer(this);
         playerKinimaticsControler.SetPlayer(this);
-
-
+        playerUI.setPlayer(this);
         OrginalCamera = playerCamera;
         interactable.intitialize(this, playerCamera.transform);
-        //TestRightHandIK();
+       
      
     }
-
-   
-
-
 
     // Update is called once per frame
     void Update()
@@ -66,124 +46,11 @@ public class Player : MonoBehaviour
         playerMovementControler.Move();
         playerWeaponsControler.Weapon();
         playerKinimaticsControler.UpdateBodyAimr();
-        UpdateAmmoUI();
-        UpdateScore();
-     
-        updateCrosshair();
+        playerKinimaticsControler.AdjustHands();
+        
 
-    }
 
-    void LateUpdate()
-    {
-       
-    }
 
-   
-/*    void AimDownSights()
-    {
-        WeaponHolder sights = currentWeaponModel.GetComponent<WeaponHolder>();
-
-        if (sights != null && sights.weaponCamera != null && canADS == true)
-        {
-            StartCoroutine(CanADS());
-            if (toggleAim == false)
-            {
-                sights.weaponCamera.gameObject.SetActive(true);
-                playerCamera = sights.weaponCamera;
-                cameraController.SetCamera(sights.weaponCamera);
-                toggleAim = true;
-            }
-            else
-            {
-                sights.weaponCamera.gameObject.SetActive(false);
-                playerCamera = OrginalCamera;
-                cameraController.SetCamera(OrginalCamera);
-                toggleAim = false;
-            }
-        }
-        else
-        {
-            Debug.LogWarning("WeaponHolder or weaponCamera is missing on " + currentWeaponModel.name);
-            return;
-        }
-
-    }
-
-    IEnumerator CanADS()
-    {
-        canADS = false;
-        yield return new WaitForSeconds(0.1f);
-        canADS = true;
-    }
-*/
-    void updateCrosshair()
-    {
-        if (crosshair != null)
-        {
-            Ray ray = new Ray(
-           playerCamera.transform.position,
-           playerCamera.transform.forward
-             );
-
-            if (Physics.Raycast(ray, out RaycastHit hit, aimDistance, ~aimAimableLayers))
-            {
-                if (hit.collider.CompareTag("Enemy"))
-                {
-                    crosshair.color = Color.red;
-
-                }
-                else
-                {
-                    crosshair.color = Color.white;
-                }
-            }
-            else
-            {
-                crosshair.color = Color.white;
-            }
-
-        }
-   
-
-    }
-
-    void UpdateAmmoUI()
-    {
-        if (playerWeaponsControler.GetWeapon() == null || playerWeaponsControler.GetWeapon().ammoType == AmmoType.None)
-        {
-            // Hide UI elements
-            ammoInWeapon.gameObject.SetActive(false);
-            totalAmmo.gameObject.SetActive(false);
-            Divider.gameObject.SetActive(false);
-        }
-        else
-        {
-            // Show UI elements
-            ammoInWeapon.gameObject.SetActive(true);
-            totalAmmo.gameObject.SetActive(true);
-            Divider.gameObject.SetActive(true);
-            if (ammoInWeapon != null)
-            {
-                ammoInWeapon.text = playerWeaponsControler.GetWeapon() != null ? playerWeaponsControler.GetWeapon().currentAmmo.ToString() : "0";
-            }
-            if (totalAmmo != null)
-            {
-                totalAmmo.text = playerWeaponsControler.GetAmmoType().ToString();
-            }
-        }
-    }
-
-    void UpdateScore()
-    {
-        if (Score != null)
-        {
-            Score.text = GameManager.gameInstance.GetScore().ToString();
-        }
-    }
-
-    public Animator GetAnimator()
-    {
-        return animator;
     }
 
     // Player Getters
@@ -214,5 +81,15 @@ public class Player : MonoBehaviour
     public PlayerAudioManager GetPlayerAudioManager()
     {
         return playerAudioManager;
+    }           
+    public Animator GetAnimator()
+    {
+        return animator;
+    }
+
+    //Player Settors
+    public void SetPlayerCamera(Camera newCamera)
+    {
+        playerCamera = newCamera;
     }
 }

@@ -76,6 +76,7 @@
     <Compile Include="Assets\Scripts Folder\Projectile.cs" />
     <Compile Include="Assets\Scripts Folder\Player\Pickup.cs" />
     <Compile Include="Assets\Scripts Folder\Player\InteractInterface.cs" />
+    <Compile Include="Assets\Scripts Folder\Player\Player UI.cs" />
     <Compile Include="Assets\Scripts Folder\Player\Player Weapons.cs" />
     <Compile Include="Assets\Scripts Folder\GameModes\Defence Scripts\DefenceObject.cs" />
     <Compile Include="Assets\Scripts Folder\Terrain\Door.cs" />

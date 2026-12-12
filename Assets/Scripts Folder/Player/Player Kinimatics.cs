@@ -19,6 +19,7 @@ public class PlayerKinimatics : MonoBehaviour
     private Transform currentRightGrip;
     private Transform currentLeftGrip;
     Player player;
+    bool skipAdjustment = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -97,25 +98,47 @@ public class PlayerKinimatics : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (player.GetPlayerWeapons().GetWeapon() == null) return;
-
-        if (currentRightGrip != null && rightHandIKTarget != null)
-        {
-            rightHandIKTarget.SetPositionAndRotation(
-                currentRightGrip.position,
-                currentRightGrip.rotation
-            );
-        }
-
-        if (currentLeftGrip != null && leftHandIKTarget != null)
-        {
-            leftHandIKTarget.SetPositionAndRotation(
-                currentLeftGrip.position,
-                currentLeftGrip.rotation
-            );
-        }
+      
     }
     
+    public void AdjustHands()
+    {
+        if (player.GetPlayerWeapons().GetWeapon() == null)
+        {if(skipAdjustment) return;
+            Debug.LogWarning("No weapon equipped. Disabling IK.");
+            DisableWeaponIK();
+            skipAdjustment = true;
+            return;
+        }
+        else
+        {
+            skipAdjustment = false;
+            currentLeftGrip = player.GetPlayerWeapons().GetWeaponModel().GetComponent<WeaponHolder>().leftHandGrip;
+            currentRightGrip = player.GetPlayerWeapons().GetWeaponModel().GetComponent<WeaponHolder>().rightHandGrip;
+
+            if (currentRightGrip != null && rightHandIKTarget != null)
+            {
+                rightHandIK.weight = 1f;
+                rightHandIKTarget.SetPositionAndRotation(
+                    currentRightGrip.position,
+                    currentRightGrip.rotation
+                );
+                Debug.Log("Right Hand IK Target Position: " + rightHandIKTarget.position);
+            }
+           
+
+            if (currentLeftGrip != null && leftHandIKTarget != null)
+            {
+                leftHandIK.weight = 1f;
+                leftHandIKTarget.SetPositionAndRotation(
+                    currentLeftGrip.position,
+                    currentLeftGrip.rotation
+                );
+                Debug.Log("Left Hand IK Target Position: " + leftHandIKTarget.position);
+            }
+           
+        }
+    }
 
     public void adjustWeaponIK(GameObject currentWeaponModel)
     {
@@ -183,4 +206,6 @@ public class PlayerKinimatics : MonoBehaviour
     {
         player = Player;
     }
+
+    
 }
