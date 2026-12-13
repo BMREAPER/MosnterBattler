@@ -1,3 +1,6 @@
+using NUnit.Framework;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using static UnityEngine.GraphicsBuffer;
@@ -5,9 +8,9 @@ using static UnityEngine.GraphicsBuffer;
 public class AIMovement : MonoBehaviour
 {
     EnemyAI npc;
+    Animator animator;
     [SerializeField] NavMeshAgent agent;
-    bool isCivilian = false;
-
+   
     bool canSeePlayer = false;
     public bool alwaysSeesPlayer = false;
 
@@ -18,9 +21,14 @@ public class AIMovement : MonoBehaviour
     [SerializeField] LayerMask playerMask;
     [SerializeField] Transform eyes;
 
+    [Header("AI Movement Settings")]
+    [SerializeField] float roamSpeed = 3f;
+    [SerializeField] List<Transform> roamPoints;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        animator = GetComponent<Animator>();
         if (GameManager.gameInstance.GetGameMode() == GameMode.Survival)
         {
             if (alwaysSeesPlayer)
@@ -34,9 +42,9 @@ public class AIMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float distance = Vector3.Distance(transform.position, npc.GetAICombat().GetTarget().transform.position);
-
-        LookForPlayer();
+        if(canSeePlayer == false && npc.data.isCivilian == false) 
+            LookForPlayer();
+        animator.SetFloat("Speed", agent.velocity.magnitude);
 
     }
 
@@ -105,32 +113,69 @@ public class AIMovement : MonoBehaviour
         }
     }
 
-    void Roam()
+    public void Roam()
     {
-        if (canSeePlayer && !isCivilian)
-            npc.SetAIState(EnemyAI.AIState.Chase);
+       if(canSeePlayer == false)
+        {
+            if (roamPoints.Count == 0)
+            {
+                Debug.LogWarning("No roam points assigned!");
+                return;
+            }
+            int randomIndex = Random.Range(0, roamPoints.Count);
+            Transform randomRoamPoint = roamPoints[randomIndex];
+            agent.SetDestination(randomRoamPoint.position);
+        }
+       else 
+        {
+            chase();
+        }
     }
 
-    void chase()
+    public void chase()
     {
-        agent.SetDestination(npc.GetAICombat().GetTarget().transform.position);
+        if(npc.GetAICombat().GetTarget() == null)
+        {
+            Debug.LogWarning("No target found!");
+            return;
+        }
 
-        float distance = Vector3.Distance(transform.position, npc.GetAICombat().GetTarget().transform.position);
+        if (canSeePlayer)
+        {
+            agent.SetDestination(npc.GetAICombat().GetTarget().transform.position);
 
-        if (!canSeePlayer)
+            float distance = Vector3.Distance(transform.position, npc.GetAICombat().GetTarget().transform.position);
+
+            if (distance <= npc.data.attackRange)
+            {
+                npc.SetAIState(EnemyAI.AIState.Attack);
+            }
+
+        }
+
+        else if (!canSeePlayer)
         {
             if (GameManager.gameInstance.GetGameMode() == GameMode.Defence)
             {
                 TravelToTarget();
             }
-            else if (GameManager.gameInstance.GetGameMode() == GameMode.Survival)
-                npc.SetAIState(EnemyAI.AIState.Roam);
-            return;
-        }
 
-        if (distance <= npc.data.attackRange)
+            else
+            {
+                StartCoroutine(BreakChase());
+            }
+
+
+        }
+      
+    }
+
+    IEnumerator BreakChase()
+    {
+        yield return new WaitForSeconds(5f);
+        if (canSeePlayer == false)
         {
-            npc.SetAIState(EnemyAI.AIState.Attack);
+            npc.SetAIState(EnemyAI.AIState.Roam);
         }
     }
 }

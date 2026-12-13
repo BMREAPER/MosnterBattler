@@ -25,8 +25,8 @@ public class Player : MonoBehaviour
     [SerializeField] PlayerAudioManager playerAudioManager;
     [SerializeField] PlayerUI playerUI;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    // Awake is called once before the first execution of Update after the MonoBehaviour is created
+    void Awake()
     {
         playerMovementControler.SetAnimator(animator);
         playerWeaponsControler.SetAnimator(this);

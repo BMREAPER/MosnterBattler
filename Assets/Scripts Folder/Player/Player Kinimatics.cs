@@ -24,7 +24,7 @@ public class PlayerKinimatics : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        rigDebug();
+        //rigDebug();
     }
 
     void rigDebug()

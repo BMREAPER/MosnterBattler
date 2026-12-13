@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
 
@@ -8,18 +9,22 @@ public class AIICombat : MonoBehaviour
     [SerializeField] Transform[] AttackLocations;
     [SerializeField] PlayerDamageTrigger weapon;
 
+    Animator animator;
+
     Player target;
     DefenceObject DTarget;
 
     private bool isAttacking = false;
     float nextAttack;
     float attackCooldown;
-
+   
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        target = FindObjectOfType<Player>();
+
         if (weapon != null)
         {
             weapon.Initalize(npc.data.damage, 1f / npc.data.attackRate);
@@ -30,8 +35,8 @@ public class AIICombat : MonoBehaviour
             DTarget = FindAnyObjectByType<DefenceObject>();
 
         }
-
-        target = FindObjectOfType<Player>();
+                animator = npc.GetAnimator();
+       
 
     }
 
@@ -40,25 +45,21 @@ public class AIICombat : MonoBehaviour
     {
         attackCooldown = 1f / npc.data.attackRate;
     }
+
     public void setNPC(EnemyAI npc)
     {
         this.npc = npc;
     }
 
-    void attack(Player PlayerTarget = null, DefenceObject DefenceTarget = null)
+    public void attack( DefenceObject DefenceTarget = null)
     {
+      
         npc.GetAIMovement().GetNavMeshAgent().ResetPath();
         float distance = 0f;
-        if (PlayerTarget != null)
-            distance = Vector3.Distance(transform.position, PlayerTarget.transform.position);
+        if (target != null)
+            distance = Vector3.Distance(transform.position, target.transform.position);
         else if (DefenceTarget != null)
             distance = Vector3.Distance(transform.position, DefenceTarget.transform.position);
-
-        if (GameManager.gameInstance.GetGameMode() == GameMode.Survival)
-        {
-
-        }
-
 
         if (distance > npc.data.attackRange)
         {
@@ -90,24 +91,31 @@ public class AIICombat : MonoBehaviour
 
             isAttacking = true;
 
-            if (npc.GetAnimator() != null)
+            if (animator != null)
             {
-                npc.GetAnimator().SetTrigger("Attack");
+                animator.SetTrigger("Attack");
             }
             else
                 RangedAttack();
         }
         else
         {
-            Debug.Log("Meele Attack");
-            if (PlayerTarget != null)
-                MeeleAttack(distance, PlayerTarget);
-            else if (DefenceTarget != null)
-                MeeleAttack(distance, null, DefenceTarget);
+
+            if (target != null)
+            {
+                Debug.Log("Meele Attack");
+                MeeleAttack(distance, target);
+            }
+            else
+            { Debug.Log("Player is null");}
+            /* else if (DefenceTarget != null)
+                 MeeleAttack(distance, null, DefenceTarget);*/
         }
 
-        if (PlayerTarget != null)
-            transform.LookAt(PlayerTarget.transform);
+       
+
+        if (target != null)
+            transform.LookAt(target.transform);
         else if (DefenceTarget != null)
             transform.LookAt(DefenceTarget.transform);
 
@@ -116,8 +124,8 @@ public class AIICombat : MonoBehaviour
     public void MeeleAttack(float distance, Player PlayerTarget = null, DefenceObject DefenceTarget = null)
     {
         Idamage TargetDamageable = null;
-        if (PlayerTarget != null)
-            TargetDamageable = PlayerTarget.GetComponent<Idamage>();
+        if (target != null)
+            TargetDamageable = target.GetPlayerHealth().GetComponent<Idamage>();
         else if (DefenceTarget != null)
             TargetDamageable = DefenceTarget.GetComponent<Idamage>();
 
@@ -128,14 +136,16 @@ public class AIICombat : MonoBehaviour
 
             nextAttack = Time.time + attackCooldown;
             isAttacking = true;
-            if ((npc.GetAnimator() != null))
+            if ((animator != null))
             {
-                npc.GetAnimator().SetTrigger("Attack");
-                if (DefenceTarget != null)
-                {
-                    Debug.Log("Hit Defence Object!");
-                    TargetDamageable.takeDamage(npc.data.damage);
-                }
+                animator.SetTrigger("Attack");
+                Debug.Log("Attack Animation Triggered");
+
+           
+            }
+            else if(!animator)
+            {
+                Debug.LogWarning("Animator is null in AIICombat.MeeleAttack()");
             }
             else if (distance < npc.data.attackRange)
             {
@@ -211,8 +221,15 @@ public class AIICombat : MonoBehaviour
     {
         return target;
     }
+
     public DefenceObject GetDefenceTarget()
     {
         return DTarget;
+    }
+
+    public void AttackFinished()
+    {
+        isAttacking = false;
+        npc.SetAIState(EnemyAI.AIState.Chase);
     }
 }

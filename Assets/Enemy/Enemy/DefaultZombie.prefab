@@ -3581,6 +3581,9 @@ GameObject:
   - component: {fileID: 6461769322305933659}
   - component: {fileID: 3776523592916096930}
   - component: {fileID: 6246775261354661764}
+  - component: {fileID: 7312474665564702181}
+  - component: {fileID: 3017685715008976675}
+  - component: {fileID: 7071100637616242972}
   m_Layer: 6
   m_Name: DefaultZombie
   m_TagString: Enemy
@@ -3617,22 +3620,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   data: {fileID: 11400000, guid: a94c2553e2467874a9a95dab79b5bc04, type: 2}
-  agent: {fileID: 4800926162645227812}
   animator: {fileID: 6246775261354661764}
-  AttackLocations: []
-  weapon: {fileID: 2903043497929784465}
-  visionDistance: 15
-  attackDistance: 2
-  obstacleMask:
-    serializedVersion: 2
-    m_Bits: 0
-  playerMask:
-    serializedVersion: 2
-    m_Bits: 8
-  eyes: {fileID: 7144708139323804014}
-  damageColor: {r: 1, g: 0, b: 0, a: 1}
-  flashDuration: 0.1
-  alwaysSeesPlayer: 1
+  AIMovementControler: {fileID: 3017685715008976675}
+  AICombatControler: {fileID: 7312474665564702181}
+  AIHealthControler: {fileID: 7071100637616242972}
 --- !u!195 &4800926162645227812
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -3727,6 +3718,59 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7312474665564702181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8652688155210388072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db655ec5dc6c58747b023d6bd05eb969, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AIICombat
+  AttackLocations: []
+  weapon: {fileID: 2903043497929784465}
+--- !u!114 &3017685715008976675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8652688155210388072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e26ac040c7466c4481ef6becbab58a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AIMovement
+  agent: {fileID: 4800926162645227812}
+  alwaysSeesPlayer: 1
+  visionDistance: 15
+  attackDistance: 2
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
+  playerMask:
+    serializedVersion: 2
+    m_Bits: 8
+  eyes: {fileID: 6669668829006921359}
+  roamSpeed: 3
+  roamPoints: []
+--- !u!114 &7071100637616242972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8652688155210388072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 067161986cb328c47bbee83a96e47c43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AiHealth
+  damageColor: {r: 1, g: 0, b: 0, a: 1}
+  flashDuration: 0.1
 --- !u!1 &8724694532864481150
 GameObject:
   m_ObjectHideFlags: 0
