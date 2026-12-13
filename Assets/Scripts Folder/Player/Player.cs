@@ -5,8 +5,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
 using UnityEngine.InputSystem;
+using Unity.Netcode;
 
-public class Player : MonoBehaviour
+public class Player : NetworkBehaviour
 {
     [Header("Animation")]
     [SerializeField] Animator animator;
@@ -25,6 +26,25 @@ public class Player : MonoBehaviour
     [SerializeField] PlayerAudioManager playerAudioManager;
     [SerializeField] PlayerUI playerUI;
 
+
+    public override void OnNetworkSpawn()
+    {
+        if (!IsOwner)
+        {
+            playerCamera.gameObject.SetActive(false);
+
+            if (cameraController != null)
+                cameraController.enabled = false;
+
+            if (playerUI != null)
+                playerUI.enabled = false;
+
+            return;
+        }
+
+        playerCamera.gameObject.SetActive(true);
+    }
+
     // Awake is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -42,7 +62,10 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        if (!IsOwner)
+            return;
+        
+        playerMovementControler.ReadLocalInput();
         playerMovementControler.Move();
         playerWeaponsControler.Weapon();
         playerKinimaticsControler.UpdateBodyAimr();

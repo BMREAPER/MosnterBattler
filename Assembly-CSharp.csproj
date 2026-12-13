@@ -1177,6 +1177,10 @@
       <Project>{FEF18D82-266D-8C31-00D6-BE3D515712A9}</Project>
       <Name>Unity.RenderPipelines.Core.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.Netcode.Editor.csproj">
+      <Project>{656EA042-7042-C18A-7F56-7D5E4613B744}</Project>
+      <Name>Unity.Netcode.Editor</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.2D.Sprite.Editor.csproj">
       <Project>{C597BF37-D3F7-ECDF-679B-69A9375F608F}</Project>
       <Name>Unity.2D.Sprite.Editor</Name>
@@ -1201,9 +1205,17 @@
       <Project>{59170080-6465-5403-6151-CA02DE555F5B}</Project>
       <Name>Unity.RenderPipelines.Core.ShaderLibrary</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.Netcode.Runtime.csproj">
+      <Project>{C60DF26B-FD4F-C637-96D3-D85FDA38B9BE}</Project>
+      <Name>Unity.Netcode.Runtime</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.SettingsProvider.Editor.csproj">
       <Project>{FA281C6C-0D9A-D74D-2311-18AC7E25FFE3}</Project>
       <Name>Unity.VisualScripting.SettingsProvider.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Networking.Editor.csproj">
+      <Project>{46389F60-CF65-7D2D-929F-98E107B82278}</Project>
+      <Name>Unity.Networking.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Universal.2D.Editor.Overrides.csproj">
       <Project>{99203F89-9A70-74CE-A48A-A18F4AA5168F}</Project>
@@ -1297,6 +1309,10 @@
       <Project>{1FA504DC-EAAF-660B-0AC8-1A23FC7DD0CE}</Project>
       <Name>Unity.TextMeshPro.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.Netcode.PackageChecker.Editor.csproj">
+      <Project>{F39660B9-1AB5-9060-3084-627174B3E730}</Project>
+      <Name>Unity.Netcode.PackageChecker.Editor</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.csproj">
       <Project>{5CBA328F-9F11-2E3A-152A-5244AA1C7150}</Project>
       <Name>Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary</Name>
@@ -1320,6 +1336,10 @@
     <ProjectReference Include="Unity.ProBuilder.AddOns.Editor.csproj">
       <Project>{29329272-821C-C012-AFCB-9182EED900DD}</Project>
       <Name>Unity.ProBuilder.AddOns.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Networking.Transport.csproj">
+      <Project>{193C3F9D-00B4-391A-CBE2-ECEA06EFB7C3}</Project>
+      <Name>Unity.Networking.Transport</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Timeline.Editor.csproj">
       <Project>{1124E662-200E-6FC5-49EC-7730455868C7}</Project>

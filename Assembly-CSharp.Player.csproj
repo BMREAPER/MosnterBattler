@@ -961,6 +961,10 @@
       <Project>{E1884480-6388-7AD9-45D0-0A354A96F057}</Project>
       <Name>Unity.RenderPipelines.Core.ShaderLibrary.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.Netcode.Runtime.Player.csproj">
+      <Project>{7004A1F0-7ED7-496B-BFF4-5E29BE0FFDE5}</Project>
+      <Name>Unity.Netcode.Runtime.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.Timeline.Player.csproj">
       <Project>{503EEFAE-94C2-7B9E-E854-1DE2BFF5BB61}</Project>
       <Name>Unity.Timeline.Player</Name>
@@ -1004,6 +1008,10 @@
     <ProjectReference Include="Unity.InputSystem.ForUI.Player.csproj">
       <Project>{1AAED945-1C23-6443-5193-2A0BE057FF13}</Project>
       <Name>Unity.InputSystem.ForUI.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Networking.Transport.Player.csproj">
+      <Project>{9F7592E7-F14C-932E-40A5-69FBF729F6D4}</Project>
+      <Name>Unity.Networking.Transport.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.GPUDriven.Runtime.Player.csproj">
       <Project>{736333AA-972B-685B-A563-B84ED48DF7B0}</Project>

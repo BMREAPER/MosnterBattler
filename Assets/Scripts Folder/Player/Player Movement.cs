@@ -50,13 +50,7 @@ public class PlayerMovement : MonoBehaviour
     {
       
         moveSpeed = currentSpeed;
-        // Get WASD input
-        movementInput = Keyboard.current != null
-       ? new Vector2(
-           (Keyboard.current.dKey.isPressed ? 1 : 0) - (Keyboard.current.aKey.isPressed ? 1 : 0),
-           (Keyboard.current.wKey.isPressed ? 1 : 0) - (Keyboard.current.sKey.isPressed ? 1 : 0))
-       : Vector2.zero;
-
+    
         // Convert input into movement direction
         Vector3 move = transform.right * movementInput.x +
                 transform.forward * movementInput.y;
@@ -127,5 +121,27 @@ public class PlayerMovement : MonoBehaviour
     private void ResetSpeed()
     {
         currentSpeed = maxSpeed;
+    }
+
+    public void SetMovementInput(Vector2 input)
+    {
+        movementInput = input;
+    }
+
+    public void ReadLocalInput()
+    {
+        if (Keyboard.current == null)
+            return;
+
+        movementInput = new Vector2(
+            (Keyboard.current.dKey.isPressed ? 1 : 0) -
+            (Keyboard.current.aKey.isPressed ? 1 : 0),
+
+            (Keyboard.current.wKey.isPressed ? 1 : 0) -
+            (Keyboard.current.sKey.isPressed ? 1 : 0)
+        );
+
+        if (movementInput.sqrMagnitude > 1f)
+            movementInput.Normalize();
     }
 }
