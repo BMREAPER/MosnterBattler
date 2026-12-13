@@ -73,6 +73,7 @@
     <Compile Include="Assets\Scripts Folder\Player\Player Health.cs" />
     <Compile Include="Assets\Scripts Folder\Idamage.cs" />
     <Compile Include="Assets\Scripts Folder\Enemy\Ai Health.cs" />
+    <Compile Include="Assets\Scripts Folder\Player\managers\NetworkManager.cs" />
     <Compile Include="Assets\Scripts Folder\Enemy\AI Combat.cs" />
     <Compile Include="Assets\Scripts Folder\Player\Interactable.cs" />
     <Compile Include="Assets\Scripts Folder\Projectile.cs" />
@@ -1201,13 +1202,13 @@
       <Project>{E50864FF-0B0E-6DC6-9506-3CAB0E3DA2CA}</Project>
       <Name>Unity.AI.Navigation</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.Core.ShaderLibrary.csproj">
-      <Project>{59170080-6465-5403-6151-CA02DE555F5B}</Project>
-      <Name>Unity.RenderPipelines.Core.ShaderLibrary</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.Netcode.Runtime.csproj">
       <Project>{C60DF26B-FD4F-C637-96D3-D85FDA38B9BE}</Project>
       <Name>Unity.Netcode.Runtime</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Core.ShaderLibrary.csproj">
+      <Project>{59170080-6465-5403-6151-CA02DE555F5B}</Project>
+      <Name>Unity.RenderPipelines.Core.ShaderLibrary</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.SettingsProvider.Editor.csproj">
       <Project>{FA281C6C-0D9A-D74D-2311-18AC7E25FFE3}</Project>
@@ -1333,13 +1334,13 @@
       <Project>{47A3DDD0-EDC7-8FE7-6B8C-7C2EA587FBCC}</Project>
       <Name>Unity.InputSystem.ForUI</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.ProBuilder.AddOns.Editor.csproj">
-      <Project>{29329272-821C-C012-AFCB-9182EED900DD}</Project>
-      <Name>Unity.ProBuilder.AddOns.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.Networking.Transport.csproj">
       <Project>{193C3F9D-00B4-391A-CBE2-ECEA06EFB7C3}</Project>
       <Name>Unity.Networking.Transport</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.ProBuilder.AddOns.Editor.csproj">
+      <Project>{29329272-821C-C012-AFCB-9182EED900DD}</Project>
+      <Name>Unity.ProBuilder.AddOns.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Timeline.Editor.csproj">
       <Project>{1124E662-200E-6FC5-49EC-7730455868C7}</Project>

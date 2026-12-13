@@ -73,6 +73,7 @@
     <Compile Include="Assets\Scripts Folder\Player\Player Health.cs" />
     <Compile Include="Assets\Scripts Folder\Idamage.cs" />
     <Compile Include="Assets\Scripts Folder\Enemy\Ai Health.cs" />
+    <Compile Include="Assets\Scripts Folder\Player\managers\NetworkManager.cs" />
     <Compile Include="Assets\Scripts Folder\Enemy\AI Combat.cs" />
     <Compile Include="Assets\Scripts Folder\Player\Interactable.cs" />
     <Compile Include="Assets\Scripts Folder\Projectile.cs" />
@@ -957,13 +958,13 @@
       <Project>{A8DE7188-912B-68BC-AAA3-62CB9D1A38E8}</Project>
       <Name>Unity.AI.Navigation.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.Core.ShaderLibrary.Player.csproj">
-      <Project>{E1884480-6388-7AD9-45D0-0A354A96F057}</Project>
-      <Name>Unity.RenderPipelines.Core.ShaderLibrary.Player</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.Netcode.Runtime.Player.csproj">
       <Project>{7004A1F0-7ED7-496B-BFF4-5E29BE0FFDE5}</Project>
       <Name>Unity.Netcode.Runtime.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Core.ShaderLibrary.Player.csproj">
+      <Project>{E1884480-6388-7AD9-45D0-0A354A96F057}</Project>
+      <Name>Unity.RenderPipelines.Core.ShaderLibrary.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Timeline.Player.csproj">
       <Project>{503EEFAE-94C2-7B9E-E854-1DE2BFF5BB61}</Project>

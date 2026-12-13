@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.AI.Navigation;
+using Unity.Netcode;
 using UnityEngine;
 
 public enum GameMode
@@ -46,6 +47,8 @@ public class GameManager : MonoBehaviour
         get { return _GameIsPaused; }
         private set { _GameIsPaused = value; }
     }
+
+    [SerializeField] NetworkManager network;
 
     int Score = 0;
     int roundCOunt = 0;
