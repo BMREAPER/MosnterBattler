@@ -1,8 +1,10 @@
 using System.Collections;
+using Unity.Netcode;
 using UnityEngine;
+
 using static UnityEngine.GraphicsBuffer;
 
-public class EnemyAI : MonoBehaviour
+public class EnemyAI : NetworkBehaviour
 {
     public enum AIState
     {
@@ -50,6 +52,8 @@ public class EnemyAI : MonoBehaviour
 
     void Update()
     {
+
+     
 
         if (currentState == AIState.Roam)
         {

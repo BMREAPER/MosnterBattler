@@ -26,6 +26,13 @@ public class Player : NetworkBehaviour
     [SerializeField] PlayerAudioManager playerAudioManager;
     [SerializeField] PlayerUI playerUI;
 
+    // Networked weapon selection
+    private NetworkVariable<int> equippedWeaponIndex =
+        new NetworkVariable<int>(
+            0,
+            NetworkVariableReadPermission.Everyone,
+            NetworkVariableWritePermission.Server
+        );
 
     public override void OnNetworkSpawn()
     {

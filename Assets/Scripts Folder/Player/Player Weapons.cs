@@ -1,12 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerWeapons : MonoBehaviour
+public class PlayerWeapons : NetworkBehaviour
 {
     Animator animator;
     Player player;
+
+    [Header("Networking")]
+    [SerializeField] private NetworkObject projectilePrefab;
+    [SerializeField] private Transform muzzle;
+
     [Header("Player Weapons")]
     [SerializeField] List<Weapon> weapons;
     Weapon equipedWeapon;
@@ -25,6 +31,15 @@ public class PlayerWeapons : MonoBehaviour
     public int ShotgunAmmo = 0;
     public int Arrows = 0;
     public int throwingKnives = 0;
+
+    private NetworkVariable<int> networkAmmo =
+    new NetworkVariable<int>(
+        0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
+    private float serverNextFireTime;
 
     Transform weaponMuzzle;
     public bool toggleAim = false;
@@ -230,9 +245,13 @@ public class PlayerWeapons : MonoBehaviour
 
         player.GetPlayerKinimatics().adjustWeaponIK(currentWeaponModel);
 
+        // Set ammo count
+        MagSize = weapon.magazineSize;
 
-          // Set ammunition
-          MagSize = weapon.magazineSize;
+        if (IsServer && IsSpawned)
+        {
+            networkAmmo.Value = weapon.magazineSize;
+        }
     }
 
      public Weapon GetWeapon()
@@ -437,31 +456,22 @@ public class PlayerWeapons : MonoBehaviour
 
     public void RangedAttack()
     {
-        // Validate weapon and muzzle
+        if (!IsOwner || !IsSpawned)
+            return;
+
         if (equipedWeapon == null || weaponMuzzle == null)
-        {
-            Debug.LogError("Cannot fire: Weapon or muzzle is missing!");
             return;
-        }
 
-        if (equipedWeapon.projectilePrefab == null)
-        {
-            Debug.LogError("Cannot fire: Projectile prefab is missing!");
+        if (equipedWeapon.weaponType != WeaponType.Ranged)
             return;
-        }
 
-        // Check ammunition
-        if (equipedWeapon.currentAmmo <= 0)
+        if (networkAmmo.Value <= 0)
         {
             GameManager.gameInstance.DisplayMessage("Out of Ammo!");
-            Debug.Log("Out of Ammo!");
             return;
         }
 
-     
-
-
-        // Ray from camera center
+        // Get the point the player's camera is aiming at.
         Ray ray = new Ray(
             player.GetPlayerCamera().transform.position,
             player.GetPlayerCamera().transform.forward
@@ -469,56 +479,22 @@ public class PlayerWeapons : MonoBehaviour
 
         Vector3 targetPoint;
 
-        // Find what the player is aiming at
-        if (Physics.Raycast(ray, out RaycastHit hit, aimDistance, ~aimAimableLayers))
+        if (Physics.Raycast(ray, out RaycastHit hit,
+            aimDistance, ~aimAimableLayers))
         {
             targetPoint = hit.point;
-            Debug.DrawRay(ray.origin, ray.direction * hit.distance, Color.green, 1f);
         }
         else
         {
             targetPoint = ray.origin + ray.direction * aimDistance;
         }
 
-        // Calculate direction from muzzle to target
-        Vector3 shootDirection = targetPoint - weaponMuzzle.position;
+        // Request the server to fire.
+        FireProjectileServerRpc(targetPoint);
 
-        // Prevent zero direction
-        if (shootDirection.sqrMagnitude < 0.001f)
-        {
-            Debug.LogWarning("Invalid projectile direction! Using camera forward.");
-
-            shootDirection = player.GetPlayerCamera().transform.forward;
-        }
-
-        shootDirection.Normalize();
-
-        // Spawn projectile
-        GameObject projectile = Instantiate(
-            equipedWeapon.projectilePrefab,
-            weaponMuzzle.position,
-            Quaternion.LookRotation(shootDirection)
-        );
-
-        // Initialize projectile
-        Projectile projectileScript = projectile.GetComponent<Projectile>();
-
-        if (projectileScript == null)
-        {
-            Debug.LogError("Projectile prefab is missing Projectile component!");
-            Destroy(projectile);
-            return;
-        }
-
-        projectileScript.Initialize(shootDirection, equipedWeapon.damage);
-
-        // Consume ammunition
-        equipedWeapon.currentAmmo--;
-
-        // Apply recoil
+        // Local visual and audio feedback.
         player.GetCameraControler().AddRecoil(equipedWeapon.recoil);
 
-        // Play weapon audio
         if (equipedWeapon.audio != null)
         {
             AudioManager.audioInstance.PlaySound(
@@ -527,10 +503,86 @@ public class PlayerWeapons : MonoBehaviour
                 equipedWeapon.audioVolume
             );
         }
-
-        Debug.Log("Ranged attack executed");
     }
-   
+
+    [Rpc(SendTo.Server)]
+    private void FireProjectileServerRpc(
+    Vector3 targetPoint,
+    RpcParams rpcParams = default)
+    {
+        if (!IsServer)
+            return;
+
+        // Verify that the request came from this player's owner.
+        if (rpcParams.Receive.SenderClientId != OwnerClientId)
+            return;
+
+        if (equipedWeapon == null || weaponMuzzle == null)
+            return;
+
+        if (equipedWeapon.weaponType != WeaponType.Ranged)
+            return;
+
+        if (networkAmmo.Value <= 0)
+            return;
+
+        // Server-side fire rate validation.
+        if (Time.time < serverNextFireTime)
+            return;
+
+        serverNextFireTime = Time.time + equipedWeapon.attackRate;
+
+        // Get projectile prefab from the equipped weapon.
+        GameObject projectilePrefab = equipedWeapon.projectilePrefab;
+
+        if (projectilePrefab == null)
+            return;
+
+        NetworkObject bulletNetworkObject =
+            projectilePrefab.GetComponent<NetworkObject>();
+
+        if (bulletNetworkObject == null)
+        {
+            Debug.LogError("Projectile prefab needs a NetworkObject!");
+            return;
+        }
+
+        Vector3 direction =
+            (targetPoint - weaponMuzzle.position).normalized;
+
+        if (direction.sqrMagnitude < 0.001f)
+            return;
+
+        GameObject projectile = Instantiate(
+            projectilePrefab,
+            weaponMuzzle.position,
+            Quaternion.LookRotation(direction)
+        );
+
+        Projectile projectileScript =
+            projectile.GetComponent<Projectile>();
+
+        if (projectileScript == null)
+        {
+            Destroy(projectile);
+            return;
+        }
+
+        projectileScript.Initialize(
+            direction,
+            equipedWeapon.damage
+        );
+
+        // The server owns the projectile.
+        NetworkObject spawnedBullet =
+            projectile.GetComponent<NetworkObject>();
+
+        spawnedBullet.Spawn();
+
+        // Consume ammunition on the server.
+        networkAmmo.Value--;
+    }
+
     void reload()
     {
 

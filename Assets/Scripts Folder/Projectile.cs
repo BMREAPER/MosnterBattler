@@ -1,6 +1,8 @@
+
+using Unity.Netcode;
 using UnityEngine;
 
-public class Projectile : MonoBehaviour
+public class Projectile : NetworkBehaviour
 {
     private Vector3 direction;
     private float damage;
