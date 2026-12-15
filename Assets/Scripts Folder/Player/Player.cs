@@ -38,15 +38,24 @@ public class Player : NetworkBehaviour
             NetworkVariableWritePermission.Server
         );
 
+
     public override void OnNetworkSpawn()
     {
+        // Subscribe every player instance to weapon changes.
+        equippedWeaponIndex.OnValueChanged += OnWeaponIndexChanged;
+
+        // Equip the currently selected weapon on every client,
+        // including the owning player and host.
+        playerWeaponsControler.EquipWeaponAtIndex(
+            equippedWeaponIndex.Value
+        );
+
+        Debug.Log(
+            $"[{OwnerClientId}] Initial weapon index: {equippedWeaponIndex.Value}"
+        );
+
         if (!IsOwner)
         {
-            // Apply the current selection when this player spawns.
-            playerWeaponsControler.EquipWeaponAtIndex(
-                equippedWeaponIndex.Value
-            );
-
             playerCamera.gameObject.SetActive(false);
 
             if (cameraController != null)
@@ -142,10 +151,16 @@ public class Player : NetworkBehaviour
         equippedWeaponIndex.OnValueChanged -= OnWeaponIndexChanged;
     }
 
+
     private void OnWeaponIndexChanged(int previousValue, int newValue)
     {
+        Debug.Log(
+            $"[{OwnerClientId}] Weapon changed: {previousValue} -> {newValue}"
+        );
+
         playerWeaponsControler.EquipWeaponAtIndex(newValue);
     }
+
 
     [Rpc(SendTo.Server)]
     public void RequestWeaponSwitchRpc(RpcParams rpcParams = default)
