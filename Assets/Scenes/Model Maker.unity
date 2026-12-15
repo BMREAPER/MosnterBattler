@@ -9702,6 +9702,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5300851606060902825, guid: d9fa23035dd0e3c4ab38afa72ea51d57, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300851606060902825, guid: d9fa23035dd0e3c4ab38afa72ea51d57, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 2493299715
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300851606060902825, guid: d9fa23035dd0e3c4ab38afa72ea51d57, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300851606060902825, guid: d9fa23035dd0e3c4ab38afa72ea51d57, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1179274590
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9981,6 +9997,10 @@ PrefabInstance:
     - target: {fileID: 2845028365186026791, guid: 1fca859c25ab1124e8924ff5a15faab0, type: 3}
       propertyPath: m_Name
       value: NetworkManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 4997828848867279428, guid: 1fca859c25ab1124e8924ff5a15faab0, type: 3}
+      propertyPath: ConnectionData.Port
+      value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 5137447591629115367, guid: 1fca859c25ab1124e8924ff5a15faab0, type: 3}
       propertyPath: m_IsActive

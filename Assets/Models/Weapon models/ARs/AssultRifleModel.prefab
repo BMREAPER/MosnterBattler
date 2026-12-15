@@ -634,6 +634,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1623618818937102471}
+  - component: {fileID: 8595085101338781865}
   - component: {fileID: 8591629323516688383}
   m_Layer: 8
   m_Name: AssultRifleModel
@@ -665,6 +666,33 @@ Transform:
   - {fileID: 7706348560206462763}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8595085101338781865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4155818255874090104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 3901489728
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &8591629323516688383
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -677,6 +705,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 218cbab2323cba746864f80f5368a0a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponHolder
+  ShowTopMostFoldoutHeaderGroup: 1
   rightHandGrip: {fileID: 4404142618840403501}
   leftHandGrip: {fileID: 5909329465626022520}
   rightElbowHint: {fileID: 4404142618840403501}

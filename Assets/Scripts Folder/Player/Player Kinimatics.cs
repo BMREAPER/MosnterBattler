@@ -56,7 +56,7 @@ public class PlayerKinimatics : MonoBehaviour
             Debug.Log("Target: " + rightHandIK.data.target);
             Debug.Log("Hint: " + rightHandIK.data.hint);
         }
-        Debug.Log("Animator Avatar: " + player.GetAnimator().avatar.name);
+        //Debug.Log("Animator Avatar: " + player.GetAnimator().avatar.name);
         Debug.Log("Animator Root: " + player.GetAnimator().transform.root.name);
 
         Debug.Log(
@@ -72,7 +72,7 @@ public class PlayerKinimatics : MonoBehaviour
 
         Debug.Log("Animator Enabled: " + player.GetAnimator().enabled);
 
-        Debug.Log("Animator Is Initialized: " + player.GetAnimator().isInitialized);
+        //Debug.Log("Animator Is Initialized: " + player.GetAnimator().isInitialized);
 
         Debug.Log("Right IK Weight: " + rightHandIK.weight);
 
@@ -85,7 +85,7 @@ public class PlayerKinimatics : MonoBehaviour
 
         Debug.Log("=== SECOND IK CHECK ===");
 
-        Debug.Log("Animator Initialized: " + player.GetAnimator().isInitialized);
+        //Debug.Log("Animator Initialized: " + player.GetAnimator().isInitialized);
         Debug.Log("Graph Valid: " + rigBuilder.graph.IsValid());
 
         Debug.Log("Right Hand Position: " +
@@ -123,7 +123,7 @@ public class PlayerKinimatics : MonoBehaviour
                     currentRightGrip.position,
                     currentRightGrip.rotation
                 );
-                Debug.Log("Right Hand IK Target Position: " + rightHandIKTarget.position);
+               // Debug.Log("Right Hand IK Target Position: " + rightHandIKTarget.position);
             }
            
 
@@ -134,7 +134,7 @@ public class PlayerKinimatics : MonoBehaviour
                     currentLeftGrip.position,
                     currentLeftGrip.rotation
                 );
-                Debug.Log("Left Hand IK Target Position: " + leftHandIKTarget.position);
+               // Debug.Log("Left Hand IK Target Position: " + leftHandIKTarget.position);
             }
            
         }

@@ -6,9 +6,13 @@ using UnityEngine;
 using UnityEngine.Animations.Rigging;
 using UnityEngine.InputSystem;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 
 public class Player : NetworkBehaviour
 {
+    [Header("Networking")]
+    [SerializeField] private NetworkAnimator networkAnimator;
+
     [Header("Animation")]
     [SerializeField] Animator animator;
 
@@ -38,6 +42,11 @@ public class Player : NetworkBehaviour
     {
         if (!IsOwner)
         {
+            // Apply the current selection when this player spawns.
+            playerWeaponsControler.EquipWeaponAtIndex(
+                equippedWeaponIndex.Value
+            );
+
             playerCamera.gameObject.SetActive(false);
 
             if (cameraController != null)
@@ -56,6 +65,7 @@ public class Player : NetworkBehaviour
     void Awake()
     {
         playerMovementControler.SetAnimator(animator);
+        playerMovementControler.SetPlayer(this);
         playerWeaponsControler.SetAnimator(this);
         playerWeaponsControler.setPlayer(this);
         playerKinimaticsControler.SetPlayer(this);
@@ -116,10 +126,41 @@ public class Player : NetworkBehaviour
     {
         return animator;
     }
+    public NetworkAnimator GetNetworkAnimator()
+    {
+        return networkAnimator;
+    }
 
     //Player Settors
     public void SetPlayerCamera(Camera newCamera)
     {
         playerCamera = newCamera;
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        equippedWeaponIndex.OnValueChanged -= OnWeaponIndexChanged;
+    }
+
+    private void OnWeaponIndexChanged(int previousValue, int newValue)
+    {
+        playerWeaponsControler.EquipWeaponAtIndex(newValue);
+    }
+
+    [Rpc(SendTo.Server)]
+    public void RequestWeaponSwitchRpc(RpcParams rpcParams = default)
+    {
+        // Only accept requests from this player's owner.
+        if (rpcParams.Receive.SenderClientId != OwnerClientId)
+            return;
+
+        int nextIndex = playerWeaponsControler.GetNextWeaponIndex(
+            equippedWeaponIndex.Value
+        );
+
+        if (nextIndex == -1)
+            return;
+
+        equippedWeaponIndex.Value = nextIndex;
     }
 }

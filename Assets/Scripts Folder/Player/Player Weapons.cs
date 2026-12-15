@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -70,22 +71,18 @@ public class PlayerWeapons : NetworkBehaviour
             return;
         }
 
-        if (weapons.Count > 0)
-        {
-            equipedWeapon = weapons[0];
-            EquipWeapon(equipedWeapon);
-        }
-
-        // Get weapon grip component
-        WeaponHolder grip = currentWeaponModel.GetComponent<WeaponHolder>();
+     
 
         orginalCamera = player.GetPlayerCamera();
     }
+
+
 
     public void SetAnimator(Player player)
     {
       animator = player.GetAnimator();
     }
+
     public void setPlayer(Player Player)
     {
         player = Player;
@@ -137,6 +134,7 @@ public class PlayerWeapons : NetworkBehaviour
 
             if (Keyboard.current.fKey.wasPressedThisFrame)
             {
+                Debug.Log("Switching weapon");
                 switchWeapon();
             }
 
@@ -145,6 +143,10 @@ public class PlayerWeapons : NetworkBehaviour
                 UnequipWeapon();
             }
 
+        }
+        else
+        {
+            Debug.LogWarning("Keyboard input is not available.");
         }
 
     }
@@ -186,16 +188,31 @@ public class PlayerWeapons : NetworkBehaviour
         canADS = true;
     }
 
+    public int GetNextWeaponIndex(int currentIndex)
+    {
+        if (weapons == null || weapons.Count <= 1)
+            return -1;
+
+        return (currentIndex + 1) % weapons.Count;
+    }
+
+    public void EquipWeaponAtIndex(int index)
+    {
+        if (index < 0 || index >= weapons.Count)
+            return;
+
+        EquipWeapon(weapons[index]);
+    }
+
     void switchWeapon()
     {
-        if (weapons.Count > 1)
+        if (!IsOwner)
         {
-            int currentIndex = weapons.IndexOf(equipedWeapon);
-            int nextIndex = (currentIndex + 1) % weapons.Count;
-            equipedWeapon = weapons[nextIndex];
-            EquipWeapon(equipedWeapon);
+            Debug.LogWarning("Only the owner can switch weapons.");
+            return;
         }
-
+        else
+            player.RequestWeaponSwitchRpc();
     }
 
     void EquipWeapon(Weapon weapon)
@@ -258,6 +275,7 @@ public class PlayerWeapons : NetworkBehaviour
     {
         return equipedWeapon;
     }
+
     public GameObject GetWeaponModel()
     {
         return currentWeaponModel;
@@ -410,7 +428,7 @@ public class PlayerWeapons : NetworkBehaviour
             {
                 if (equipedWeapon.animationType != WeaponAnimationType.None && equipedWeapon.hasShootingAnim)
                 {
-                    animator.SetTrigger("Attack");
+                    player.GetNetworkAnimator().SetTrigger("Attack");
                 }
                 else
                     RangedAttack();
@@ -421,7 +439,7 @@ public class PlayerWeapons : NetworkBehaviour
                 // Implement melee attack logic
                 if (equipedWeapon.animationType != WeaponAnimationType.None)
                 {
-                    animator.SetTrigger("Attack");
+                    player.GetNetworkAnimator().SetTrigger("Attack");
                     Debug.Log("Melee animation executed");
                 }
                 else

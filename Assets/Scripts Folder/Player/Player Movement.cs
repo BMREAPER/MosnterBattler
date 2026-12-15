@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Netcode.Components;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
@@ -9,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
     Animator animator;
 
     [Header("Player Stats")]
+    Player player;
     [SerializeField] float maxSpeed = 10f;
     [SerializeField] float maxStamina = 100f;
     [SerializeField] float jumpHeight = 2f;
@@ -23,12 +25,16 @@ public class PlayerMovement : MonoBehaviour
     public bool hasJumpAnim = false;
     private float jumpTimer = 0f;
 
+    [Header("Networking")]
+    [SerializeField] private NetworkAnimator networkAnimator;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         currentStamina = maxStamina;
         moveSpeed = maxSpeed;
         currentSpeed = maxSpeed;
+        
     }
 
     // Update is called once per frame
@@ -39,6 +45,11 @@ public class PlayerMovement : MonoBehaviour
             jumpTimer -= Time.deltaTime;
         }
 
+    }
+
+    public void SetPlayer(Player p)
+    {
+        player = p;
     }
 
     public void SetAnimator(Animator anim)
@@ -77,7 +88,7 @@ public class PlayerMovement : MonoBehaviour
 
             if (hasJumpAnim == true)
             {
-                animator.SetTrigger("Jump");
+                player.GetNetworkAnimator().SetTrigger("Jump");
             }
             else
                 Jump();

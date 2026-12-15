@@ -1,6 +1,7 @@
+using Unity.Netcode;
 using UnityEngine;
 
-public class WeaponHolder : MonoBehaviour
+public class WeaponHolder : NetworkBehaviour
 {
     [Header("Hand Positions")]
     public Transform rightHandGrip;
