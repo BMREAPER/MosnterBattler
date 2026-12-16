@@ -467,7 +467,7 @@ public class PlayerWeapons : NetworkBehaviour
         {
             if (enemy.TryGetComponent<Idamage>(out Idamage damageable))
             {
-                damageable.takeDamage(equipedWeapon.damage);
+                damageable.takeDamage(equipedWeapon.damage, OwnerClientId);
             }
         }
     }
@@ -528,77 +528,86 @@ public class PlayerWeapons : NetworkBehaviour
     Vector3 targetPoint,
     RpcParams rpcParams = default)
     {
-        if (!IsServer)
-            return;
+        // Make sure this is running on the server.
+        if (!IsServer) return;
 
-        // Verify that the request came from this player's owner.
-        if (rpcParams.Receive.SenderClientId != OwnerClientId)
-            return;
+        // Make sure the player requesting the shot owns this object.
+        if (rpcParams.Receive.SenderClientId != OwnerClientId) return;
 
-        if (equipedWeapon == null || weaponMuzzle == null)
-            return;
+        // Validate the equipped weapon.
+        if (equipedWeapon == null || weaponMuzzle == null) return;
 
-        if (equipedWeapon.weaponType != WeaponType.Ranged)
-            return;
+        if (equipedWeapon.weaponType != WeaponType.Ranged) return;
 
-        if (networkAmmo.Value <= 0)
-            return;
+        // Validate ammunition.
+        if (networkAmmo.Value <= 0) return;
 
-        // Server-side fire rate validation.
-        if (Time.time < serverNextFireTime)
-            return;
+        // Prevent firing faster than the weapon's attack rate.
+        if (Time.time < serverNextFireTime) return;
 
-        serverNextFireTime = Time.time + equipedWeapon.attackRate;
-
-        // Get projectile prefab from the equipped weapon.
+        // Get the projectile prefab.
         GameObject projectilePrefab = equipedWeapon.projectilePrefab;
 
         if (projectilePrefab == null)
+        {
+            Debug.LogError("Weapon has no projectile prefab assigned!");
             return;
+        }
 
-        NetworkObject bulletNetworkObject =
+        // Make sure the prefab has a NetworkObject.
+        NetworkObject prefabNetworkObject =
             projectilePrefab.GetComponent<NetworkObject>();
 
-        if (bulletNetworkObject == null)
+        if (prefabNetworkObject == null)
         {
             Debug.LogError("Projectile prefab needs a NetworkObject!");
             return;
         }
 
+        // Calculate projectile direction.
         Vector3 direction =
             (targetPoint - weaponMuzzle.position).normalized;
 
-        if (direction.sqrMagnitude < 0.001f)
-            return;
+        if (direction.sqrMagnitude < 0.001f) return;
 
+        // Instantiate the projectile on the server.
         GameObject projectile = Instantiate(
             projectilePrefab,
             weaponMuzzle.position,
             Quaternion.LookRotation(direction)
         );
 
+        // Get the projectile script.
         Projectile projectileScript =
             projectile.GetComponent<Projectile>();
 
         if (projectileScript == null)
         {
+            Debug.LogError("Projectile prefab is missing its Projectile script!");
             Destroy(projectile);
             return;
         }
 
+        // Identify this as a player projectile.
+        projectileScript.PlayerProjectile = true;
+
+        // Initialize damage, direction, and the player who fired it.
         projectileScript.Initialize(
             direction,
-            equipedWeapon.damage
+            equipedWeapon.damage,
+            OwnerClientId
         );
 
-        // The server owns the projectile.
+        // Spawn the projectile across the network.
         NetworkObject spawnedBullet =
             projectile.GetComponent<NetworkObject>();
 
         spawnedBullet.Spawn();
 
-        // Consume ammunition on the server.
+        // Consume ammunition and apply the firing cooldown.
         networkAmmo.Value--;
+
+        serverNextFireTime = Time.time + equipedWeapon.attackRate;
     }
 
     void reload()

@@ -90,7 +90,7 @@ public class PlayerUI : MonoBehaviour
     {
         if (Score != null)
         {
-            Score.text = GameManager.gameInstance.GetScore().ToString();
+            Score.text = player.GetScore().ToString();
         }
     }
 

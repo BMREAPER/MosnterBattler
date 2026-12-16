@@ -4,7 +4,7 @@ using UnityEngine;
     public interface Idamage
     {
         // Interface to assign damage to an object
-        void takeDamage(float amountOfDamageTaken);
+        void takeDamage(float amountOfDamageTaken, ulong attackerClientId);
 
         float GetHealth();
 

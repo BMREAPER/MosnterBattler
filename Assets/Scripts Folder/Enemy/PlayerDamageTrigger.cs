@@ -1,6 +1,7 @@
+using Unity.Netcode;
 using UnityEngine;
 
-public class PlayerDamageTrigger : MonoBehaviour
+public class PlayerDamageTrigger : NetworkBehaviour
 {
     float damageAmount = 10f; // Amount of damage to apply to the player
     float cooldownTime = 1f; // Cooldown time in seconds
@@ -40,7 +41,7 @@ public class PlayerDamageTrigger : MonoBehaviour
             Player player = other.GetComponent<Player>();
             if (player != null && canDamage)
             {
-                player.GetPlayerHealth().takeDamage(damageAmount); // Adjust the damage value as needed
+                player.GetPlayerHealth().takeDamage(damageAmount, OwnerClientId); // Adjust the damage value as needed
                 player.GetPlayerAudioManager().PlayTakeDamageSound(); // Play the damage sound
                 canDamage = false; // Set the flag to false to prevent immediate re-damage
 

@@ -1666,14 +1666,17 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8652688155210388072, guid: 025f9caf7849d134b8d59f46f0e7e940, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 1423833010}
   m_SourcePrefab: {fileID: 100100000, guid: 025f9caf7849d134b8d59f46f0e7e940, type: 3}
 --- !u!114 &427484885 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7071100637616242972, guid: 025f9caf7849d134b8d59f46f0e7e940, type: 3}
   m_PrefabInstance: {fileID: 427484881}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1423833003}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 067161986cb328c47bbee83a96e47c43, type: 3}
@@ -1684,7 +1687,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3017685715008976675, guid: 025f9caf7849d134b8d59f46f0e7e940, type: 3}
   m_PrefabInstance: {fileID: 427484881}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1423833003}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8e26ac040c7466c4481ef6becbab58a0, type: 3}
@@ -1695,7 +1698,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7312474665564702181, guid: 025f9caf7849d134b8d59f46f0e7e940, type: 3}
   m_PrefabInstance: {fileID: 427484881}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1423833003}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db655ec5dc6c58747b023d6bd05eb969, type: 3}
@@ -6460,6 +6463,38 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c43a8d58598d52f4caf59bba86bdd2ce, type: 3}
+--- !u!1 &1423833003 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8652688155210388072, guid: 025f9caf7849d134b8d59f46f0e7e940, type: 3}
+  m_PrefabInstance: {fileID: 427484881}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1423833010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1423833003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 1767553782
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!1001 &1487567432
 PrefabInstance:
   m_ObjectHideFlags: 0

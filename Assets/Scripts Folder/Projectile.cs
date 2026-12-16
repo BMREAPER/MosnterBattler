@@ -6,11 +6,15 @@ public class Projectile : NetworkBehaviour
 {
     private Vector3 direction;
     private float damage;
+    private ulong attackerClientId;
 
     // Soft tracking variables
     private Transform trackingTarget;
     private bool isTracking = false;
     private float trackingTimer;
+
+    private float lifetime = 5f;
+    private float timer;
 
     [SerializeField] private float speed = 20f;
     [SerializeField] private float trackingDuration = 0.3f;
@@ -19,13 +23,16 @@ public class Projectile : NetworkBehaviour
     public bool PlayerProjectile = false;
 
     // Used by player (UNCHANGED)
-    public void Initialize(Vector3 dir, float dmg)
+
+
+
+
+    public void Initialize(Vector3 dir, float dmg, ulong attackerId)
     {
         direction = dir.normalized;
         damage = dmg;
-
+        attackerClientId = attackerId;
         isTracking = false;
-
     }
 
 
@@ -45,6 +52,16 @@ public class Projectile : NetworkBehaviour
 
     void Update()
     {
+        if (!IsServer) return;
+
+        timer += Time.deltaTime;
+
+        if (timer >= lifetime)
+        {
+            NetworkObject.Despawn(true);
+            return;
+        }
+
         // Soft tracking phase
         if (isTracking && trackingTarget != null)
         {
@@ -74,26 +91,36 @@ public class Projectile : NetworkBehaviour
 
         transform.forward = direction;
 
-        Destroy(gameObject, 5f);
     }
 
 
     private void OnTriggerEnter(Collider other)
     {
-        // Ignore non-solid trigger zones (e.g., checkpoints, pickups)
-        if (other.isTrigger) return;
+        if (!IsServer || !IsSpawned)
+            return;
 
-        // Check parent objects as well in case hitboxes are on child objects
-        if (other.GetComponentInParent<Idamage>() is Idamage target)
+        Idamage target = other.GetComponentInParent<Idamage>();
+
+        if (target != null)
         {
-            // Friendly fire checks
-            if (PlayerProjectile && other.CompareTag("Player")) return;
-            else if (!PlayerProjectile && other.CompareTag("Enemy")) return;
-            else
-                target.takeDamage(damage);
+            // Friendly fire checks.
+            if (PlayerProjectile && other.CompareTag("Player"))
+                return;
+
+            if (!PlayerProjectile && other.CompareTag("Enemy"))
+                return;
+
+            target.takeDamage(damage, attackerClientId);
+
+            NetworkObject.Despawn(true);
+            return;
         }
 
-        // Destroy projectile on impact with any solid object or target
-        Destroy(gameObject);
+        // Ignore unrelated trigger zones.
+        if (other.isTrigger)
+            return;
+
+        // Destroy on solid environmental collision.
+        NetworkObject.Despawn(true);
     }
 }

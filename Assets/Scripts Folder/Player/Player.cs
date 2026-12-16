@@ -2,14 +2,21 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.Netcode;
+using Unity.Netcode.Components;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
 using UnityEngine.InputSystem;
-using Unity.Netcode;
-using Unity.Netcode.Components;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class Player : NetworkBehaviour
 {
+    public NetworkVariable<int> score = new NetworkVariable<int>(
+         0,
+         NetworkVariableReadPermission.Everyone,
+         NetworkVariableWritePermission.Server
+     );
+
     [Header("Networking")]
     [SerializeField] private NetworkAnimator networkAnimator;
 
@@ -81,8 +88,8 @@ public class Player : NetworkBehaviour
         playerUI.setPlayer(this);
         OrginalCamera = playerCamera;
         interactable.intitialize(this, playerCamera.transform);
-       
-     
+
+        score.Value = 0;
     }
 
     // Update is called once per frame
@@ -177,5 +184,20 @@ public class Player : NetworkBehaviour
             return;
 
         equippedWeaponIndex.Value = nextIndex;
+    }
+
+    public void AddScore(int amount)
+    {
+        // Only the server can modify score.
+        if (!IsServer) return;
+
+        score.Value += amount;
+
+        Debug.Log($"{OwnerClientId} Score: {score.Value}");
+    }
+
+    public int GetScore()
+    {
+        return score.Value;
     }
 }

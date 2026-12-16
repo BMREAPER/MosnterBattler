@@ -19,7 +19,7 @@ public class DefenceObject : MonoBehaviour, Idamage
     }
 
 
-   public  void takeDamage(float amountOfDamageTaken)
+   public  void takeDamage(float amountOfDamageTaken, ulong attackerClientId)
     {
         HitPoints -= amountOfDamageTaken;
     }

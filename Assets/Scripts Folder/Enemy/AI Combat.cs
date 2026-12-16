@@ -151,7 +151,7 @@ public class AIICombat : MonoBehaviour
             {
                 Debug.Log("Hit Player!");
 
-                TargetDamageable.takeDamage(npc.data.damage);
+                TargetDamageable.takeDamage(npc.data.damage, npc.OwnerClientId);
             }
             else
                 return;

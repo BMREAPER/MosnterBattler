@@ -1,12 +1,15 @@
+using System;
 using System.Collections;
+using Unity.Netcode;
 using UnityEngine;
 
-public class AiHealth : MonoBehaviour, Idamage
+public class AiHealth : NetworkBehaviour, Idamage
 {
 
     [Header("Damage Flash Settings")]
     [SerializeField] private Color damageColor = Color.red;
     [SerializeField] private float flashDuration = 0.1f;
+    private ulong lastDamagerClientId;
 
     private Renderer enemyRenderer;
     private Color originalColor;
@@ -50,11 +53,13 @@ public class AiHealth : MonoBehaviour, Idamage
      this.npc = npc;
     }
 
-    public void takeDamage(float amount)
+    public void takeDamage(float amount, ulong attackerClientId)
     {
-        currentHealth -= amount;
+        if (!IsServer) return;
 
-        StartCoroutine(DamageFlash());
+        lastDamagerClientId = attackerClientId;
+
+        currentHealth -= amount;
 
         if (currentHealth <= 0)
         {
@@ -100,7 +105,7 @@ public class AiHealth : MonoBehaviour, Idamage
         float elapsed = 0f;
         while (elapsed < duration)
         {
-            takeDamage(amountPerTick);
+            takeDamage(amountPerTick, lastDamagerClientId);
             elapsed += tickRate;
             yield return new WaitForSeconds(tickRate);
         }
@@ -108,11 +113,20 @@ public class AiHealth : MonoBehaviour, Idamage
 
     void Die()
     {
-        if (GameManager.gameInstance != null)
+        if (!IsServer) return;
+
+        if (NetworkManager.Singleton.ConnectedClients.TryGetValue(
+            lastDamagerClientId, out var client))
         {
-            GameManager.gameInstance.AddScore(npc.data.points);
+            if (client.PlayerObject.TryGetComponent<Player>(
+                out var playerScore))
+            {
+                playerScore.AddScore(npc.data.points);
+            }
         }
+
         Debug.Log(npc.data.enemyName + " died");
-        Destroy(gameObject);
+
+        GetComponent<NetworkObject>().Despawn(true);
     }
 }

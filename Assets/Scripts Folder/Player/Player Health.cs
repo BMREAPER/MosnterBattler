@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
+using Unity.Netcode;
 using UnityEngine;
 
-public class PlayerHealth : MonoBehaviour, Idamage
+public class PlayerHealth : NetworkBehaviour, Idamage
 {
     [Header("Player Stats")]
     [SerializeField] float maxHealth = 100f;
@@ -29,16 +31,14 @@ public class PlayerHealth : MonoBehaviour, Idamage
     }
 
     // Implementing the Idamage interface methods
-    public void takeDamage(float amountOfDamageTaken)
+    public void takeDamage(float amountOfDamageTaken, ulong attackerClientId)
     {
-        if (currentHealth - amountOfDamageTaken > 0)
-        {
-            currentHealth -= amountOfDamageTaken;
-            //AudioManager.audioInstance.PlaySound(playerCamera.transform, aTakeDamage, 1f);
-            Debug.Log("Player took damage: " + amountOfDamageTaken + ", Current Health: " + currentHealth);
-        }
+        if (!IsServer) return;
 
-        else
+        currentHealth -= amountOfDamageTaken;
+
+
+        if(currentHealth <= 0)
         {
             currentHealth = 0;
             // Handle player death here (e.g., trigger death animation, reload scene, etc.)
@@ -71,7 +71,7 @@ public class PlayerHealth : MonoBehaviour, Idamage
         float elapsed = 0f;
         while (elapsed < duration)
         {
-            takeDamage(amountPerTick);
+            takeDamage(amountPerTick, OwnerClientId);
             elapsed += tickRate;
             yield return new WaitForSeconds(tickRate);
         }
